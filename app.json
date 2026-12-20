@@ -8,7 +8,7 @@
         "projectId": "167de5e7-e72f-4fcd-bc7c-379513ff2b21"
       }
     },
-    "version": "1.0.11",
+    "version": "1.0.12",
     "runtimeVersion": {
       "policy": "appVersion"
     },
@@ -83,7 +83,8 @@
             "buildToolsVersion": "36.0.0"
           }
         }
-      ]
+      ],
+      "expo-asset"
     ],
     "android": {
       "package": "de.beko2210.binder",
@@ -94,7 +95,7 @@
         "backgroundColor": "#090A0F"
       },
       "googleServicesFile": "./google-services.json",
-      "versionCode": 108,
+      "versionCode": 109,
       "intentFilters": [
         {
           "action": "VIEW",
