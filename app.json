@@ -83,7 +83,8 @@
             "buildToolsVersion": "36.0.0"
           }
         }
-      ]
+      ],
+      "expo-asset"
     ],
     "android": {
       "package": "de.beko2210.binder",

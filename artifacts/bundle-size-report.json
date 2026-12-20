@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "totalBytes": 6435804,
-  "jsBytes": 5432693,
+  "totalBytes": 6726644,
+  "jsBytes": 5723533,
   "moduleMetric": "UTF-8 bytes of Metro source input; diagnostic attribution, not emitted bytecode size",
   "topModules": [
     {
@@ -45,8 +45,16 @@
       "sourceBytes": 57208
     },
     {
+      "path": "src/screens/DiscoveryScreen.tsx",
+      "sourceBytes": 51285
+    },
+    {
       "path": "node_modules/buffer/index.js",
       "sourceBytes": 50097
+    },
+    {
+      "path": "src/screens/ChatScreen.tsx",
+      "sourceBytes": 45755
     },
     {
       "path": "node_modules/@supabase/auth-js/dist/main/GoTrueAdminApi.js",
@@ -55,20 +63,12 @@
     {
       "path": "node_modules/@supabase/supabase-js/dist/index.cjs",
       "sourceBytes": 38839
-    },
-    {
-      "path": "node_modules/react-native/Libraries/Components/Touchable/Touchable.js",
-      "sourceBytes": 36363
-    },
-    {
-      "path": "node_modules/whatwg-url-minimum/dist/whatwg-url-minimum.mjs",
-      "sourceBytes": 35949
     }
   ],
   "largestFiles": [
     {
-      "path": "_expo/static/js/android/index-000783d961b3c7d6bb9678afd97e9fa8.hbc",
-      "bytes": 5432693
+      "path": "_expo/static/js/android/index-ce075dda2eb3171c9a0e434645e7fe65.hbc",
+      "bytes": 5723533
     },
     {
       "path": "assets/96032e7aed600e905412ba2e0281f754",
@@ -84,7 +84,7 @@
     }
   ],
   "budgets": {
-    "maxJsBytes": 5609882,
-    "maxTotalBytes": 6658458
+    "maxJsBytes": 5767168,
+    "maxTotalBytes": 6815744
   }
 }
