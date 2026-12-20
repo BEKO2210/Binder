@@ -42,5 +42,5 @@ test('Root holds the session until the server answers, and the sign-out button s
   // Every deliberate exit marks itself, or it will be read as an expiry.
   const menu = readFileSync(new URL('../src/screens/MenuScreen.tsx', import.meta.url), 'utf8');
   assert.match(menu, /markIntentionalSignOut\(\);/);
-  assert.match(root, /markIntentionalSignOut\(\);\s*\n\s*void supabase\.auth\.signOut\(\)/);
+  assert.match(root, /markIntentionalSignOut\(\);\s*\n\s*void supabase\.auth\.signOut\(\{ scope: 'local' \}\)/);
 });
