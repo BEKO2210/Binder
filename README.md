@@ -7,7 +7,7 @@
   <a href="https://github.com/BEKO2210/Binder/actions/workflows/database-tests.yml"><img src="https://github.com/BEKO2210/Binder/actions/workflows/database-tests.yml/badge.svg" alt="Database Tests"></a>
   <img src="https://img.shields.io/badge/price-no%20paid%20tier-C7FF4A" alt="No paid tier">
   <img src="https://img.shields.io/badge/audience-18%2B-critical" alt="18+">
-  <img src="https://img.shields.io/badge/android-1.0.11-3DDC84" alt="Android 1.0.11">
+  <img src="https://img.shields.io/badge/android-1.0.12-3DDC84" alt="Android 1.0.12">
 </p>
 
 **Binder is dating with one rule: both people choose each other before a conversation can begin.** No paywall, no blurred likes, no boosts, no ads, no data brokers — one free product, built like infrastructure.
@@ -43,7 +43,7 @@
 **Automated, on every push**
 
 - 370 node tests over pure product logic — deck physics, chat timeline shaping, reliability classification, dial geometry, unsent-message queue, design-token contrast in both schemes
-- 461 pgTAP assertions in 30 suites across identity, matching, conversation, safety, moderation and push, replayed from an empty database
+- 463 pgTAP assertions in 30 suites across identity, matching, conversation, safety, moderation and push, replayed from an empty database
 - Concurrency suites: reciprocal likes, send-versus-unmatch races, sender-wide rate limits, gallery races, dispatcher claims
 - One release gate with 33 checks — the same list for CI, for the production workflow and for a local release build:
 
@@ -63,7 +63,7 @@ Every path above was walked on the 1.0 build, minification included.
 
 ## Stack
 
-Expo SDK 57.0.8 / React Native 0.86.2 (Android-first) · Supabase (Postgres 17, Auth, Storage, Realtime, Edge Functions) · Expo Push + FCM v1 · Skia and Reanimated for motion · GitHub Actions with mandatory gates · R8 minification with the mapping file inside the AAB.
+Expo SDK 57.0.8 / React Native 0.86.3 (Android-first) · Supabase (Postgres 17, Auth, Storage, Realtime, Edge Functions) · Expo Push + FCM v1 · Skia and Reanimated for motion · GitHub Actions with mandatory gates · R8 minification with the mapping file inside the AAB.
 
 ## Working on it
 
