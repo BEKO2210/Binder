@@ -1,0 +1,49 @@
+{
+  "commit": "9ca351cb12ea1791010f32017aad6ea52f5c42df",
+  "treeClean": true,
+  "version": "1.0.12",
+  "versionCode": 109,
+  "builtAt": "2026-12-20T14:34:49.382Z",
+  "node": "v24.11.1",
+  "artefacts": [
+    {
+      "name": "Binder-v1.0.12-vc109.apk",
+      "bytes": 129161618,
+      "sha256": "0c8ed0dd075372c96e4b98efebdc7355e4d7ca71d5ac2e2236daf46c641bcf00"
+    },
+    {
+      "name": "Binder-v1.0.12-vc109.aab",
+      "bytes": 102833761,
+      "sha256": "6b316b738427d0c088ce4a4469e7786e086dbf42f01ea10b509dc3a64a0d2bea"
+    },
+    {
+      "name": "Binder-v1.0.12-vc109-mapping.txt",
+      "bytes": 41056901,
+      "sha256": "4c2efcbb97be352fbf3d33ea6bf77f7202c875e14230b9c0a15bb98201be303c"
+    },
+    {
+      "name": "Binder-v1.0.12-vc109-sbom.cdx.json",
+      "bytes": 502764,
+      "sha256": "efeb1005585abf6c925817fb9365346bfc1c29cf5b4f7e8ccee93d9f142f15af"
+    }
+  ],
+  "signature": {
+    "sha1": "16dfdf3e283076be74f8a9e6750ec8b82dadd2df",
+    "sha256": "58cfb5c8c2a6bdcb5dfe1fdcd9560d178a191f0b1f056ed774a1ffb89a320ec5"
+  },
+  "dependencies": {
+    "lockfileSha256": "6cdc1355edaa1c05472a7f41962b7fd91473cabdf275b036dcc08dbf0d318418",
+    "sbom": {
+      "name": "Binder-v1.0.12-vc109-sbom.cdx.json",
+      "sha256": "efeb1005585abf6c925817fb9365346bfc1c29cf5b4f7e8ccee93d9f142f15af"
+    }
+  },
+  "qualityGate": {
+    "status": "PASS",
+    "checks": 32,
+    "ranAt": "2026-12-20T14:11:54.114Z",
+    "android": false,
+    "commit": "9ca351cb12ea1791010f32017aad6ea52f5c42df",
+    "tree": "49164b19b479c685deca0f7e3338e4f5c8f9ec3e"
+  }
+}

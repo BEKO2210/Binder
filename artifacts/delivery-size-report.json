@@ -1,30 +1,30 @@
 {
   "schemaVersion": 1,
-  "archiveBytes": 102496389,
-  "strippedBytes": 48250093,
-  "sharedBytes": 10419035,
+  "archiveBytes": 102573979,
+  "strippedBytes": 48288160,
+  "sharedBytes": 10424689,
   "devices": [
     {
       "abi": "x86",
-      "nativeBytes": 11915367,
-      "downloadBytes": 22334402
+      "nativeBytes": 11923605,
+      "downloadBytes": 22348294
     },
     {
       "abi": "x86_64",
-      "nativeBytes": 11367993,
-      "downloadBytes": 21787028
+      "nativeBytes": 11377512,
+      "downloadBytes": 21802201
     },
     {
       "abi": "arm64-v8a",
-      "nativeBytes": 11045707,
-      "downloadBytes": 21464742
+      "nativeBytes": 11053697,
+      "downloadBytes": 21478386
     },
     {
       "abi": "armeabi-v7a",
-      "nativeBytes": 9498194,
-      "downloadBytes": 19917229
+      "nativeBytes": 9506316,
+      "downloadBytes": 19931005
     }
   ],
-  "largestDownloadBytes": 22334402,
-  "bundle": "Binder-v1.0.11-vc108.aab"
+  "largestDownloadBytes": 22348294,
+  "bundle": "Binder-v1.0.12-vc109.aab"
 }
