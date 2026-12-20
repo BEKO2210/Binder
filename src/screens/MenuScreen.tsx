@@ -65,7 +65,11 @@ export default function MenuScreen({ onOpenSettings, onOpenBeta, onOpenAbout }: 
     // Says "this one was on purpose", so Root does not treat it as a session
     // that expired on its own.
     markIntentionalSignOut();
-    const { error } = await withDeadline(supabase.auth.signOut(), MENU_DEADLINE_MS);
+    // This phone only. supabase-js signs out globally by default, which ended
+    // the account's sessions on every other phone, tablet and the admin page
+    // too: somebody who signed out on one device found the others signed out
+    // with "Invalid Refresh Token: Refresh Token Not Found" the next time.
+    const { error } = await withDeadline(supabase.auth.signOut({ scope: 'local' }), MENU_DEADLINE_MS);
     if (error) {
       // The sign-out did not happen, so the flag must not survive: the next
       // genuine session end would inherit it and drop somebody out without

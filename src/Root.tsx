@@ -222,7 +222,7 @@ function BinderApp() {
   const handleSessionExpired = useCallback(() => setSessionExpired(true), []);
   const returnToSignIn = useCallback(() => {
     markIntentionalSignOut();
-    void supabase.auth.signOut().finally(() => setSessionExpired(false));
+    void supabase.auth.signOut({ scope: 'local' }).finally(() => setSessionExpired(false));
   }, []);
 
   useEffect(() => {

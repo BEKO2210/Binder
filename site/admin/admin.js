@@ -780,7 +780,9 @@
     byId('refresh-all').addEventListener('click', refreshAll);
     byId('sign-out').addEventListener('click', async () => {
       revokeObjectUrls();
-      await client.auth.signOut();
+      // This browser only: a global sign-out here also ended the owner's
+      // sessions in the app on every phone and tablet.
+      await client.auth.signOut({ scope: 'local' });
       window.location.reload();
     });
     all('[data-tab]').forEach((button) => button.addEventListener('click', () => selectTab(button.dataset.tab)));
