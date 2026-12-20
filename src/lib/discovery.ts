@@ -6,6 +6,8 @@ import { activeFilterCount, parseStoredFilters } from './attributeFilters';
 import { SIGNED_URL_SECONDS } from './signedUrlLifetime';
 import { supabase } from './supabase';
 import type { DiscoveryPreferenceValues } from '../components/DiscoveryPreferences';
+import { discoveryVisibility, type DiscoveryVisibility } from './discoveryVisibility';
+import { parseModerationStatus } from './media';
 
 /**
  * How many attribute fields the person is filtering on.
@@ -59,7 +61,23 @@ export type DecisionResult = {
 /** How old a stored position may be before discovery insists on a fresh one. */
 export const LAST_KNOWN_POSITION_MAX_AGE_MS = 15 * 60 * 1000;
 
-export async function refreshDiscoveryLocation(): Promise<boolean> {
+/**
+ * Whether asking for the location again can still show the system dialog.
+ *
+ * Android stops showing it after the second refusal. A button that only asks
+ * again then does nothing at all, and the person is stuck on the permission
+ * screen; the way out is the app's page in the system settings.
+ */
+export async function canAskForLocationAgain(): Promise<boolean> {
+  const permission = await Location.getForegroundPermissionsAsync();
+  return permission.canAskAgain;
+}
+
+// onLateFix: called once a position that arrived after the deck was already
+// built has been stored. A brand-new account has no position on the server at
+// all, so its first deck is built from nothing and comes back empty; this is
+// the moment to build it again.
+export async function refreshDiscoveryLocation(onLateFix?: () => void): Promise<boolean> {
   const permission = await Location.requestForegroundPermissionsAsync();
   if (permission.status !== 'granted') {
     return false;
@@ -78,11 +96,14 @@ export async function refreshDiscoveryLocation(): Promise<boolean> {
   }
 
   // Nothing stored: ask the phone for a fix, but do not make the deck wait for
-  // one. A cold GPS fix indoors can take minutes, and the server still has the
-  // position from onboarding or from the last session — which is what the deck
-  // is built from anyway. The fresh fix is written when it arrives.
+  // one. A cold GPS fix indoors can take minutes, and the server usually still
+  // has the position from the last session — which is what the deck is built
+  // from anyway. The fresh fix is written when it arrives. Onboarding does not
+  // send a position, so a first session has none on the server: the caller
+  // rebuilds the deck through onLateFix once the fix is stored.
   void Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced })
     .then((position) => writeDiscoveryLocation(position))
+    .then(() => onLateFix?.())
     .catch(() => undefined);
   return true;
 }
@@ -95,12 +116,16 @@ async function writeDiscoveryLocation(position: Location.LocationObject): Promis
   if (error) throw error;
 }
 
-export async function countDiscoveryCandidates(values: DiscoveryPreferenceValues): Promise<number> {
+// withoutAttributeFilters: count as if no attribute filters were set. Without
+// it the server applies the stored ones, so the "standard" count that decides
+// whether filters are to blame was narrowed by those very filters.
+export async function countDiscoveryCandidates(values: DiscoveryPreferenceValues, withoutAttributeFilters = false): Promise<number> {
   const { data, error } = await supabase.rpc('count_discovery_candidates', {
     p_interested_in: values.interestedIn,
     p_min_age: values.minAge,
     p_max_age: values.maxAge,
     p_distance_km: values.distance,
+    ...(withoutAttributeFilters ? { p_attribute_filters: {} } : {}),
   });
   if (error) throw error;
   return typeof data === 'number' ? data : 0;
@@ -200,4 +225,29 @@ export async function recordDecision(
     matchId: result.match_id,
     matchCreated: result.match_created,
   };
+}
+
+/**
+ * Whether the viewer's own first photo lets them into anybody's deck — read
+ * the way the server decides it, without signing any photo URLs.
+ */
+export async function loadMyDiscoveryVisibility(): Promise<DiscoveryVisibility> {
+  const { data: userData, error: userError } = await supabase.auth.getUser();
+  if (userError) throw userError;
+  const uid = userData.user?.id;
+  if (!uid) throw new Error('Authentication required.');
+  const { data, error } = await supabase.from('profile_media').select('position,moderation_status').eq('user_id', uid);
+  if (error) throw error;
+  return discoveryVisibility((data ?? []).map((row) => ({ position: row.position, moderationStatus: parseModerationStatus(row.moderation_status) })));
+}
+
+/**
+ * Takes back the viewer's own pass on one person, if it is recent enough.
+ * True when the server removed it; false when there was nothing to take back
+ * (too old, already gone, or never a pass).
+ */
+export async function undoPass(targetUserId: string): Promise<boolean> {
+  const { data, error } = await supabase.rpc('undo_my_pass', { p_target_user_id: targetUserId });
+  if (error) throw error;
+  return data === true;
 }

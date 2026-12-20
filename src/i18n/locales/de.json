@@ -79,12 +79,14 @@
       "passwordLength": "Das Passwort muss mindestens 8 Zeichen lang sein.",
       "email": "Gib eine gültige E-Mail-Adresse ein.",
       "generic": "Etwas ist schiefgelaufen. Versuche es erneut.",
-      "rateLimit": "Gerade zu viele E-Mails. Warte eine Minute und versuche es erneut."
+      "rateLimit": "Gerade zu viele E-Mails. Warte eine Minute und versuche es erneut.",
+      "emailNotConfirmed": "Diese E-Mail ist noch nicht bestätigt. Öffne die Bestätigungsmail (auch im Spam-Ordner nachsehen) oder lass sie dir erneut schicken."
     },
     "messages": {
       "passwordChanged": "Passwort geändert. Du bist angemeldet.",
       "resetSent": "Falls zu dieser Adresse ein Konto gehört, wurde ein Link zum Zurücksetzen gesendet. Öffne ihn auf diesem Smartphone.",
-      "accountCreated": "Konto erstellt. Bestätige deine E-Mail-Adresse und melde dich dann an."
+      "accountCreated": "Konto erstellt. Wir haben dir eine Bestätigungsmail geschickt – wenn sie nicht im Posteingang ist, schau im Spam-Ordner nach. Bestätige sie und melde dich dann an.",
+      "confirmationResent": "Erneut gesendet. Schau in deinen Posteingang und in den Spam-Ordner."
     },
     "headers": {
       "recoveryTitle": "Lege ein neues Passwort fest.",
@@ -112,7 +114,9 @@
       "forgotPassword": "Passwort vergessen?",
       "createAccountPrompt": "Neu hier? Konto erstellen",
       "signInPrompt": "Schon registriert? Anmelden",
-      "backToSignIn": "Zurück zur Anmeldung"
+      "backToSignIn": "Zurück zur Anmeldung",
+      "resendConfirmation": "Bestätigungsmail erneut senden",
+      "resendConfirmationWait": "In einer Minute kannst du sie erneut senden"
     },
     "ageRequirement": "Du musst mindestens 18 Jahre alt sein, um Binder zu nutzen.",
     "google": {
@@ -210,7 +214,8 @@
       "load": "Die Vorschläge konnten nicht geladen werden.",
       "openConversation": "Die Unterhaltung konnte nicht geöffnet werden. Du findest sie unter „Binds“.",
       "saveDecision": "Deine Entscheidung konnte nicht gespeichert werden.",
-      "safetyReport": "Die Sicherheitsmeldung konnte nicht gesendet werden."
+      "safetyReport": "Die Sicherheitsmeldung konnte nicht gesendet werden.",
+      "undoExpired": "Zu spät zum Rückgängigmachen – diese Entscheidung ist jetzt endgültig."
     },
     "states": {
       "loadErrorTitle": "Vorschläge konnten nicht geladen werden",
@@ -220,7 +225,8 @@
     },
     "location": {
       "title": "Dein Standort füllt dein Deck",
-      "message": "Binder verwendet deinen Standort bei geöffneter App, um Menschen in deiner Nähe zu finden. Dein genauer Standort wird niemandem angezeigt."
+      "message": "Binder verwendet deinen Standort bei geöffneter App, um Menschen in deiner Nähe zu finden. Dein genauer Standort wird niemandem angezeigt.",
+      "blockedMessage": "Der Standortzugriff ist für Binder ausgeschaltet. Öffne die Einstellungen, erlaube den Standort während der Nutzung und komm dann zurück."
     },
     "header": {
       "title": "Entdecken",
@@ -240,7 +246,19 @@
       "filteredMessage": "Mit den Standardfiltern von Binder sind Personen verfügbar. Passe deine Filter an, um passende Menschen zu sehen.",
       "genuineEyebrow": "DU BIST AUF DEM NEUESTEN STAND",
       "genuineTitle": "Dein Deck ist vorerst leer.",
-      "genuineMessage": "Derzeit gibt es keine neuen freigegebenen Profile, die zu beiden Seiten passen. Neue Binds erscheinen hier automatisch."
+      "genuineMessage": "Derzeit gibt es keine neuen freigegebenen Profile, die zu beiden Seiten passen. Schau später wieder vorbei oder lade neu – jede Woche kommen neue Leute dazu.",
+      "widerEyebrow": "WEITER WEG GIBT ES MEHR",
+      "widerTitle": "In deiner Entfernung ist gerade niemand.",
+      "widerMessage": {
+        "one": "1 Person passt zu dir im Umkreis von {distance}. Erweitere deine Entfernung, um sie zu sehen.",
+        "other": "{count} Personen passen zu dir im Umkreis von {distance}. Erweitere deine Entfernung, um sie zu sehen."
+      },
+      "photoPendingEyebrow": "DEIN FOTO WIRD GEPRÜFT",
+      "photoPendingTitle": "Du siehst Leute, sobald dein Foto freigegeben ist.",
+      "photoPendingMessage": "Discovery öffnet sich nur für Profile mit freigegebenem erstem Foto. Du bekommst eine Benachrichtigung, sobald die Prüfung fertig ist.",
+      "photoBlockedEyebrow": "DEIN ERSTES FOTO FEHLT",
+      "photoBlockedTitle": "Füge ein Foto hinzu, um Leute zu sehen.",
+      "photoBlockedMessage": "Dein erstes Foto wurde nicht freigegeben oder fehlt. Lade unter Profil ein neues hoch – Discovery öffnet sich, sobald es freigegeben ist."
     },
     "actions": {
       "tryAgain": "Erneut versuchen",
@@ -249,7 +267,11 @@
       "bindStamp": "BIND",
       "passStamp": "WEITER",
       "reportAndBlock": "Melden & blockieren",
-      "cancel": "Abbrechen"
+      "cancel": "Abbrechen",
+      "refresh": "Neu laden",
+      "widenDistance": "Entfernung erweitern",
+      "undoPass": "{name} zurückholen",
+      "openLocationSettings": "Einstellungen öffnen"
     },
     "accessibility": {
       "openFilters": "Filter für „Entdecken“ öffnen",
@@ -260,7 +282,9 @@
       "bindProfileHint": "Oder wisch die Karte nach rechts.",
       "passProfile": "Profil überspringen",
       "passProfileHint": "Oder wisch die Karte nach links.",
-      "profileSummary": "{name}, {age}, {distance} Kilometer entfernt"
+      "profileSummary": "{name}, {age}, {distance} Kilometer entfernt",
+      "undoPass": "Wegwischen von {name} rückgängig machen und Profil wieder zeigen",
+      "passUndone": "{name} ist wieder in deinem Deck."
     },
     "safety": {
       "eyebrow": "SICHERHEIT · {name}",

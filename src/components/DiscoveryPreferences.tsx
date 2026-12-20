@@ -21,7 +21,7 @@ type Props = DiscoveryPreferenceValues & {
   showPresets?: boolean;
 };
 
-export const discoveryDefaults: DiscoveryPreferenceValues = { interestedIn: ['woman', 'man', 'nonbinary'], minAge: 18, maxAge: 45, distance: 50 };
+export const discoveryDefaults: DiscoveryPreferenceValues = { interestedIn: ['woman', 'man', 'nonbinary'], minAge: 18, maxAge: 45, distance: 100 };
 
 export function DiscoveryPreferences({ interestedIn, minAge, maxAge, distance, onChange, errors = {}, showPresets = false }: Props) {
   const { theme, t } = useBinderTheme();

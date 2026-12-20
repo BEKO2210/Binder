@@ -79,12 +79,14 @@
       "passwordLength": "パスワードは8文字以上必要です。",
       "email": "有効なメールアドレスを入力してください。",
       "generic": "問題が発生しました。再試行してください。",
-      "rateLimit": "現在メールの送信が多すぎます。少し待ってからもう一度お試しください。"
+      "rateLimit": "現在メールの送信が多すぎます。少し待ってからもう一度お試しください。",
+      "emailNotConfirmed": "このメールアドレスはまだ確認されていません。確認メールを開くか（迷惑メールフォルダも確認してください）、再送信してください。"
     },
     "messages": {
       "passwordChanged": "パスワードを変更しました。ログイン済みです。",
       "resetSent": "そのアドレスにアカウントがある場合、リセット用リンクを送信しました。この端末で開いてください。",
-      "accountCreated": "アカウントを作成しました。メールを確認してからログインしてください。"
+      "accountCreated": "アカウントを作成しました。確認メールを送信しました。受信トレイにない場合は迷惑メールフォルダを確認してください。確認後にサインインしてください。",
+      "confirmationResent": "再送信しました。受信トレイと迷惑メールフォルダを確認してください。"
     },
     "headers": {
       "recoveryTitle": "新しいパスワードを設定。",
@@ -112,7 +114,9 @@
       "forgotPassword": "パスワードを忘れた場合",
       "createAccountPrompt": "初めてですか？アカウントを作成",
       "signInPrompt": "アカウントをお持ちですか？ログイン",
-      "backToSignIn": "ログインに戻る"
+      "backToSignIn": "ログインに戻る",
+      "resendConfirmation": "確認メールを再送信",
+      "resendConfirmationWait": "1分後に再送信できます"
     },
     "ageRequirement": "Binderを利用するには18歳以上である必要があります。",
     "google": {
@@ -210,7 +214,8 @@
       "load": "Discoveryを読み込めませんでした。",
       "openConversation": "会話を開けませんでした。Matchesから確認できます。",
       "saveDecision": "選択を保存できませんでした。",
-      "safetyReport": "安全に関する報告を送信できませんでした。"
+      "safetyReport": "安全に関する報告を送信できませんでした。",
+      "undoExpired": "取り消すには遅すぎます。この決定は確定しました。"
     },
     "states": {
       "loadErrorTitle": "Discoveryを読み込めませんでした",
@@ -220,7 +225,8 @@
     },
     "location": {
       "title": "位置情報で候補を見つけやすくなります",
-      "message": "Binderは、近くの人を見つけるためにアプリ使用中の位置情報を利用します。正確な位置が他の人に表示されることはありません。"
+      "message": "Binderは、近くの人を見つけるためにアプリ使用中の位置情報を利用します。正確な位置が他の人に表示されることはありません。",
+      "blockedMessage": "Binderの位置情報へのアクセスがオフになっています。設定を開き、アプリの使用中は位置情報を許可してから戻ってください。"
     },
     "header": {
       "title": "見つける",
@@ -240,7 +246,19 @@
       "filteredMessage": "Binderの標準フィルターなら候補があります。条件を変更して確認してください。",
       "genuineEyebrow": "今はここまでです",
       "genuineTitle": "現在、新しい候補はありません。",
-      "genuineMessage": "現時点では、お互いの条件に合う新しい承認済みプロフィールはありません。新しい候補は自動的にここへ表示されます。"
+      "genuineMessage": "現在、お互いの条件に合う新しい承認済みプロフィールはありません。後でもう一度確認するか、更新してください。毎週新しい人が参加しています。",
+      "widerEyebrow": "少し遠くにもっと人がいます",
+      "widerTitle": "現在、設定した距離内には誰もいません。",
+      "widerMessage": {
+        "one": "{distance}以内にあなたに合う人が1人います。距離を広げると表示されます。",
+        "other": "{distance}以内にあなたに合う人が{count}人います。距離を広げると表示されます。"
+      },
+      "photoPendingEyebrow": "写真を確認中です",
+      "photoPendingTitle": "写真が承認されると、相手が表示されます。",
+      "photoPendingMessage": "ディスカバーは、1枚目の写真が承認されたプロフィールにのみ表示されます。確認が終わると通知が届きます。",
+      "photoBlockedEyebrow": "1枚目の写真がありません",
+      "photoBlockedTitle": "相手を見るには写真を追加してください。",
+      "photoBlockedMessage": "1枚目の写真が承認されなかったか、ありません。プロフィールから新しい写真を追加してください。承認されるとディスカバーが表示されます。"
     },
     "actions": {
       "tryAgain": "再試行",
@@ -249,7 +267,11 @@
       "bindStamp": "BIND",
       "passStamp": "パス",
       "reportAndBlock": "報告してブロック",
-      "cancel": "キャンセル"
+      "cancel": "キャンセル",
+      "refresh": "更新",
+      "widenDistance": "距離を広げる",
+      "undoPass": "{name}さんを戻す",
+      "openLocationSettings": "設定を開く"
     },
     "accessibility": {
       "openFilters": "Discoveryフィルターを開く",
@@ -260,7 +282,9 @@
       "bindProfileHint": "カードを右にスワイプしても同じです。",
       "passProfile": "プロフィールをパス",
       "passProfileHint": "カードを左にスワイプしても同じです。",
-      "profileSummary": "{name}、{age}歳、{distance}キロ先"
+      "profileSummary": "{name}、{age}歳、{distance}キロ先",
+      "undoPass": "{name}さんへのスキップを取り消して、プロフィールを再表示します",
+      "passUndone": "{name}さんが候補に戻りました。"
     },
     "safety": {
       "eyebrow": "安全 · {name}",

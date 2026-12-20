@@ -79,12 +79,14 @@
       "passwordLength": "Het wachtwoord moet minimaal 8 tekens bevatten.",
       "email": "Voer een geldig e-mailadres in.",
       "generic": "Er is iets misgegaan. Probeer het opnieuw.",
-      "rateLimit": "Te veel e-mails op dit moment. Wacht even en probeer het opnieuw."
+      "rateLimit": "Te veel e-mails op dit moment. Wacht even en probeer het opnieuw.",
+      "emailNotConfirmed": "Dit e-mailadres is nog niet bevestigd. Open de bevestigingsmail (kijk ook in je spammap) of stuur hem opnieuw."
     },
     "messages": {
       "passwordChanged": "Wachtwoord gewijzigd. Je bent ingelogd.",
       "resetSent": "Als er een account bij dat adres hoort, is er een resetlink onderweg. Open die op deze telefoon.",
-      "accountCreated": "Account aangemaakt. Bevestig het e-mailadres en log daarna in."
+      "accountCreated": "Account aangemaakt. We hebben je een bevestigingsmail gestuurd — staat die niet in je inbox, kijk dan in je spammap. Bevestig hem en log daarna in.",
+      "confirmationResent": "Opnieuw verstuurd. Kijk in je inbox en je spammap."
     },
     "headers": {
       "recoveryTitle": "Stel een nieuw wachtwoord in.",
@@ -112,7 +114,9 @@
       "forgotPassword": "Wachtwoord vergeten?",
       "createAccountPrompt": "Nieuw hier? Maak een account",
       "signInPrompt": "Heb je al een account? Log in",
-      "backToSignIn": "Terug naar inloggen"
+      "backToSignIn": "Terug naar inloggen",
+      "resendConfirmation": "Bevestigingsmail opnieuw sturen",
+      "resendConfirmationWait": "Over een minuut kun je hem opnieuw sturen"
     },
     "ageRequirement": "Je moet minimaal 18 jaar zijn om Binder te gebruiken.",
     "google": {
@@ -210,7 +214,8 @@
       "load": "Ontdekken kon niet worden geladen.",
       "openConversation": "Het gesprek kon niet worden geopend. Je vindt het onder Binds.",
       "saveDecision": "Je keuze kon niet worden opgeslagen.",
-      "safetyReport": "De veiligheidsmelding kon niet worden verstuurd."
+      "safetyReport": "De veiligheidsmelding kon niet worden verstuurd.",
+      "undoExpired": "Te laat om ongedaan te maken — die keuze is nu definitief."
     },
     "states": {
       "loadErrorTitle": "Ontdekken kon niet worden geladen",
@@ -220,7 +225,8 @@
     },
     "location": {
       "title": "Locatie helpt je selectie op te bouwen",
-      "message": "Binder gebruikt je locatie op de voorgrond om mensen in de buurt te vinden. Je exacte locatie wordt nooit aan iemand getoond."
+      "message": "Binder gebruikt je locatie op de voorgrond om mensen in de buurt te vinden. Je exacte locatie wordt nooit aan iemand getoond.",
+      "blockedMessage": "Locatietoegang staat uit voor Binder. Open de instellingen, sta locatie toe tijdens gebruik van de app en kom terug."
     },
     "header": {
       "title": "Ontdekken",
@@ -240,7 +246,19 @@
       "filteredMessage": "Met de standaardfilters van Binder zijn er mensen beschikbaar. Pas je filters aan om te zien wie past.",
       "genuineEyebrow": "JE BENT BIJ",
       "genuineTitle": "Je selectie is voorlopig leeg.",
-      "genuineMessage": "Er zijn nu geen nieuwe goedgekeurde profielen die aan beide kanten passen. Nieuwe matches verschijnen hier automatisch."
+      "genuineMessage": "Er zijn nu geen nieuwe goedgekeurde profielen die aan beide kanten passen. Kom later terug of ververs — elke week komen er nieuwe mensen bij.",
+      "widerEyebrow": "MEER MENSEN IETS VERDER WEG",
+      "widerTitle": "Nu niemand binnen je afstand.",
+      "widerMessage": {
+        "one": "1 persoon past bij je binnen {distance}. Vergroot je afstand om die persoon te zien.",
+        "other": "{count} mensen passen bij je binnen {distance}. Vergroot je afstand om ze te zien."
+      },
+      "photoPendingEyebrow": "JE FOTO WORDT GECONTROLEERD",
+      "photoPendingTitle": "Je ziet mensen zodra je foto is goedgekeurd.",
+      "photoPendingMessage": "Ontdekken gaat alleen open voor profielen met een goedgekeurde eerste foto. Je krijgt een melding als de controle klaar is.",
+      "photoBlockedEyebrow": "JE EERSTE FOTO ONTBREEKT",
+      "photoBlockedTitle": "Voeg een foto toe om mensen te zien.",
+      "photoBlockedMessage": "Je eerste foto is niet goedgekeurd of ontbreekt. Upload een nieuwe onder Profiel — Ontdekken gaat open zodra die is goedgekeurd."
     },
     "actions": {
       "tryAgain": "Opnieuw proberen",
@@ -249,7 +267,11 @@
       "bindStamp": "BIND",
       "passStamp": "PASS",
       "reportAndBlock": "Melden en blokkeren",
-      "cancel": "Annuleren"
+      "cancel": "Annuleren",
+      "refresh": "Verversen",
+      "widenDistance": "Afstand vergroten",
+      "undoPass": "{name} terughalen",
+      "openLocationSettings": "Instellingen openen"
     },
     "accessibility": {
       "openFilters": "Ontdekkingsfilters openen",
@@ -260,7 +282,9 @@
       "bindProfileHint": "Of veeg de kaart naar rechts.",
       "passProfile": "Profiel overslaan",
       "passProfileHint": "Of veeg de kaart naar links.",
-      "profileSummary": "{name}, {age}, {distance} kilometer verderop"
+      "profileSummary": "{name}, {age}, {distance} kilometer verderop",
+      "undoPass": "Je afwijzing van {name} ongedaan maken en het profiel opnieuw tonen",
+      "passUndone": "{name} staat weer in je selectie."
     },
     "safety": {
       "eyebrow": "VEILIGHEID · {name}",

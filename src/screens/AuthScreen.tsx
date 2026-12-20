@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { TextInput, View } from 'react-native';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
@@ -22,6 +22,7 @@ function mapAuthError(error: unknown, t: (key: string, values?: Record<string, s
     return t('auth.errors.connection');
   }
   if (/invalid login credentials/i.test(raw)) return t('auth.errors.credentials');
+  if (/email not confirmed/i.test(raw)) return t('auth.errors.emailNotConfirmed');
   if (/already registered|already exists/i.test(raw)) return t('auth.errors.registered');
   if (/at least 6|password should be|at least 8/i.test(raw)) return t('auth.errors.passwordLength');
   if (/invalid email|valid email/i.test(raw)) return t('auth.errors.email');
@@ -38,6 +39,9 @@ function mapAuthError(error: unknown, t: (key: string, values?: Record<string, s
 // Sign-in is the whole app for somebody who is not in yet: a silent socket
 // used to leave every button on this screen disabled with no message.
 const AUTH_DEADLINE_MS = 15_000;
+// Supabase refuses a second confirmation mail inside a minute anyway; the
+// button waits as long, so a tap never ends in a rate-limit error.
+const RESEND_COOLDOWN_MS = 60_000;
 
 export default function AuthScreen({ recovery = false, onRecoveryHandled }: { recovery?: boolean; onRecoveryHandled?: () => void } = {}) {
   const { theme, t } = useBinderTheme();
@@ -54,6 +58,18 @@ export default function AuthScreen({ recovery = false, onRecoveryHandled }: { re
   const [message, setMessage] = useState('');
   const [messageTone, setMessageTone] = useState<'secondary' | 'destructive'>('destructive');
   const [googleBusy, setGoogleBusy] = useState(false);
+  // The address whose confirmation mail is outstanding. Confirmation mails
+  // land in spam often enough that an account was created, never confirmed,
+  // and its owner could only guess why sign-in kept refusing them.
+  const [awaitingConfirmation, setAwaitingConfirmation] = useState<string | null>(null);
+  const [resendBusy, setResendBusy] = useState(false);
+  const [resendAvailableAt, setResendAvailableAt] = useState(0);
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    if (resendAvailableAt <= now) return;
+    const timer = setTimeout(() => setNow(Date.now()), resendAvailableAt - now);
+    return () => clearTimeout(timer);
+  }, [resendAvailableAt, now]);
   const googleAvailable = isGoogleSignInConfigured();
 
   async function continueWithGoogle() {
@@ -99,6 +115,26 @@ export default function AuthScreen({ recovery = false, onRecoveryHandled }: { re
   // typing their first character.
   const visibleErrors: AuthFieldErrors = submitted ? errors : {};
 
+  async function resendConfirmation() {
+    const address = awaitingConfirmation;
+    if (!address || resendBusy || Date.now() < resendAvailableAt) return;
+    setResendBusy(true);
+    try {
+      const { error } = await withDeadline(supabase.auth.resend({ type: 'signup', email: address, options: { emailRedirectTo: EMAIL_CONFIRM_REDIRECT } }), AUTH_DEADLINE_MS);
+      if (error) throw error;
+      setMessageTone('secondary');
+      setMessage(t('auth.messages.confirmationResent'));
+    } catch (error) {
+      setMessageTone('destructive');
+      setMessage(mapAuthError(error, t));
+    } finally {
+      const at = Date.now();
+      setResendAvailableAt(at + RESEND_COOLDOWN_MS);
+      setNow(at);
+      setResendBusy(false);
+    }
+  }
+
   function switchMode(next: AuthMode) {
     setMode(next);
     setMessage('');
@@ -132,7 +168,10 @@ export default function AuthScreen({ recovery = false, onRecoveryHandled }: { re
         setMessage(t('auth.messages.resetSent'));
       } else if (mode === 'signin') {
         const { error } = await withDeadline(supabase.auth.signInWithPassword({ email: email.trim(), password }), AUTH_DEADLINE_MS);
-        if (error) throw error;
+        if (error) {
+          if (/email not confirmed/i.test(error.message)) setAwaitingConfirmation(email.trim());
+          throw error;
+        }
       } else {
         // Back into Binder, not onto the website: the confirmation link carries
         // a PKCE code that only this device can exchange, so the person lands
@@ -146,6 +185,10 @@ export default function AuthScreen({ recovery = false, onRecoveryHandled }: { re
         if (!data.session) {
           setMessageTone('secondary');
           setMessage(t('auth.messages.accountCreated'));
+          setAwaitingConfirmation(email.trim());
+          const at = Date.now();
+          setResendAvailableAt(at + RESEND_COOLDOWN_MS);
+          setNow(at);
         }
       }
     } catch (error) {
@@ -226,6 +269,7 @@ export default function AuthScreen({ recovery = false, onRecoveryHandled }: { re
         </View>
         {message ? <BinderText accessibilityLiveRegion={messageTone === 'destructive' ? 'assertive' : 'polite'} variant="caption" tone={messageTone} style={{ marginTop: theme.spacing.x4 }}>{message}</BinderText> : null}
         <BinderButton label={recovery ? t('auth.actions.savePassword') : mode === 'signin' ? t('auth.actions.signIn') : mode === 'signup' ? t('auth.actions.createAccount') : t('auth.actions.sendResetLink')} loading={busy} onPress={() => void submit()} style={{ marginTop: theme.spacing.x5 }} />
+        {awaitingConfirmation && !recovery && mode !== 'reset' ? <BinderButton label={now < resendAvailableAt ? t('auth.actions.resendConfirmationWait') : t('auth.actions.resendConfirmation')} variant="ghost" icon="email" loading={resendBusy} disabled={busy || now < resendAvailableAt} onPress={() => void resendConfirmation()} style={{ marginTop: theme.spacing.x2 }} /> : null}
         {mode === 'signin' && !recovery ? <BinderButton label={t('auth.actions.forgotPassword')} variant="ghost" disabled={busy} onPress={() => switchMode('reset')} style={{ marginTop: theme.spacing.x2 }} /> : null}
         {recovery ? null : <BinderButton
           label={mode === 'signin' ? t('auth.actions.createAccountPrompt') : mode === 'signup' ? t('auth.actions.signInPrompt') : t('auth.actions.backToSignIn')}

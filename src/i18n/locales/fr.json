@@ -79,12 +79,14 @@
       "passwordLength": "Le mot de passe doit contenir au moins 8 caractères.",
       "email": "Saisissez une adresse e-mail valide.",
       "generic": "Une erreur est survenue. Réessayez.",
-      "rateLimit": "Trop d'e-mails en ce moment. Attends une minute, puis réessaie."
+      "rateLimit": "Trop d'e-mails en ce moment. Attends une minute, puis réessaie.",
+      "emailNotConfirmed": "Cette adresse e-mail n'est pas encore confirmée. Ouvrez l'e-mail de confirmation (pensez aussi aux spams) ou renvoyez-le."
     },
     "messages": {
       "passwordChanged": "Mot de passe modifié. Vous êtes connecté.",
       "resetSent": "Si un compte correspond à cette adresse, un lien de réinitialisation a été envoyé. Ouvrez-le sur ce téléphone.",
-      "accountCreated": "Compte créé. Confirmez votre adresse e-mail, puis connectez-vous."
+      "accountCreated": "Compte créé. Nous vous avons envoyé un e-mail de confirmation — s'il n'est pas dans votre boîte de réception, regardez dans les spams. Confirmez-le, puis connectez-vous.",
+      "confirmationResent": "Renvoyé. Vérifiez votre boîte de réception et vos spams."
     },
     "headers": {
       "recoveryTitle": "Définissez un nouveau mot de passe.",
@@ -112,7 +114,9 @@
       "forgotPassword": "Mot de passe oublié ?",
       "createAccountPrompt": "Nouveau ici ? Créer un compte",
       "signInPrompt": "Vous avez déjà un compte ? Se connecter",
-      "backToSignIn": "Retour à la connexion"
+      "backToSignIn": "Retour à la connexion",
+      "resendConfirmation": "Renvoyer l'e-mail de confirmation",
+      "resendConfirmationWait": "Vous pourrez le renvoyer dans une minute"
     },
     "ageRequirement": "Vous devez avoir au moins 18 ans pour utiliser Binder.",
     "google": {
@@ -212,7 +216,8 @@
       "load": "Impossible de charger Découvrir.",
       "openConversation": "Impossible d’ouvrir la conversation. Vous la trouverez dans Binds.",
       "saveDecision": "Impossible d’enregistrer votre choix.",
-      "safetyReport": "Impossible d’envoyer le signalement de sécurité."
+      "safetyReport": "Impossible d’envoyer le signalement de sécurité.",
+      "undoExpired": "Trop tard pour annuler — ce choix est désormais définitif."
     },
     "states": {
       "loadErrorTitle": "Impossible de charger Découvrir",
@@ -222,7 +227,8 @@
     },
     "location": {
       "title": "Votre localisation aide à créer votre sélection",
-      "message": "Binder utilise votre localisation au premier plan pour trouver des personnes à proximité. Votre position exacte n’est jamais montrée à personne."
+      "message": "Binder utilise votre localisation au premier plan pour trouver des personnes à proximité. Votre position exacte n’est jamais montrée à personne.",
+      "blockedMessage": "L'accès à la localisation est désactivé pour Binder. Ouvrez les paramètres, autorisez la localisation pendant l'utilisation de l'app, puis revenez."
     },
     "header": {
       "title": "Découvrir",
@@ -243,7 +249,20 @@
       "filteredMessage": "Des personnes sont disponibles avec les filtres standard de Binder. Modifiez les vôtres pour voir qui correspond.",
       "genuineEyebrow": "VOUS ÊTES À JOUR",
       "genuineTitle": "Votre sélection est vide pour le moment.",
-      "genuineMessage": "Aucun nouveau profil approuvé ne correspond actuellement aux deux côtés. De nouveaux profils apparaîtront automatiquement ici."
+      "genuineMessage": "Aucun nouveau profil approuvé ne correspond des deux côtés pour l'instant. Revenez plus tard ou actualisez — de nouvelles personnes arrivent chaque semaine.",
+      "widerEyebrow": "PLUS DE MONDE UN PEU PLUS LOIN",
+      "widerTitle": "Personne dans votre distance pour le moment.",
+      "widerMessage": {
+        "one": "1 personne vous correspond dans un rayon de {distance}. Élargissez votre distance pour la voir.",
+        "many": "{count} personnes vous correspondent dans un rayon de {distance}. Élargissez votre distance pour les voir.",
+        "other": "{count} personnes vous correspondent dans un rayon de {distance}. Élargissez votre distance pour les voir."
+      },
+      "photoPendingEyebrow": "VOTRE PHOTO EST EN COURS DE VÉRIFICATION",
+      "photoPendingTitle": "Vous verrez des personnes dès que votre photo sera approuvée.",
+      "photoPendingMessage": "La découverte ne s'ouvre qu'aux profils dont la première photo est approuvée. Vous recevrez une notification une fois la vérification terminée.",
+      "photoBlockedEyebrow": "VOTRE PREMIÈRE PHOTO MANQUE",
+      "photoBlockedTitle": "Ajoutez une photo pour voir des personnes.",
+      "photoBlockedMessage": "Votre première photo n'a pas été approuvée ou manque. Ajoutez-en une nouvelle dans Profil — la découverte s'ouvre dès qu'elle est approuvée."
     },
     "actions": {
       "tryAgain": "Réessayer",
@@ -252,7 +271,11 @@
       "bindStamp": "BIND",
       "passStamp": "PASSER",
       "reportAndBlock": "Signaler et bloquer",
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "refresh": "Actualiser",
+      "widenDistance": "Élargir la distance",
+      "undoPass": "Récupérer {name}",
+      "openLocationSettings": "Ouvrir les paramètres"
     },
     "accessibility": {
       "openFilters": "Ouvrir les filtres de découverte",
@@ -263,7 +286,9 @@
       "bindProfileHint": "Ou fais glisser la carte vers la droite.",
       "passProfile": "Passer ce profil",
       "passProfileHint": "Ou fais glisser la carte vers la gauche.",
-      "profileSummary": "{name}, {age} ans, à {distance} kilomètres"
+      "profileSummary": "{name}, {age} ans, à {distance} kilomètres",
+      "undoPass": "Annuler votre refus de {name} et afficher à nouveau le profil",
+      "passUndone": "{name} est de retour dans votre sélection."
     },
     "safety": {
       "eyebrow": "SÉCURITÉ · {name}",

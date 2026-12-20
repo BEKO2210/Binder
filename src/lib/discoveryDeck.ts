@@ -14,7 +14,7 @@ export const discoveryDeckPhysics = {
   backCardScale: 0.965,
   backCardOpacity: 0.62,
   backCardOffsetRatio: 0.025,
-  undoWindowMs: 5_000,
+  undoWindowMs: 10_000,
 } as const;
 
 export function resistedTranslation(distanceX: number, viewportWidth: number): number {

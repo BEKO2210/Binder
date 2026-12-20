@@ -79,12 +79,14 @@
       "passwordLength": "Hasło musi mieć co najmniej 8 znaków.",
       "email": "Wpisz prawidłowy adres e-mail.",
       "generic": "Coś poszło nie tak. Spróbuj ponownie.",
-      "rateLimit": "Za dużo e-maili w tej chwili. Poczekaj minutę i spróbuj ponownie."
+      "rateLimit": "Za dużo e-maili w tej chwili. Poczekaj minutę i spróbuj ponownie.",
+      "emailNotConfirmed": "Ten adres e-mail nie jest jeszcze potwierdzony. Otwórz e-mail z potwierdzeniem (sprawdź też spam) lub wyślij go ponownie."
     },
     "messages": {
       "passwordChanged": "Hasło zostało zmienione. Jesteś zalogowany.",
       "resetSent": "Jeśli istnieje konto z tym adresem, link do resetowania jest w drodze. Otwórz go na tym telefonie.",
-      "accountCreated": "Konto utworzone. Potwierdź adres e-mail, a następnie się zaloguj."
+      "accountCreated": "Konto utworzone. Wysłaliśmy e-mail z potwierdzeniem — jeśli nie ma go w skrzynce odbiorczej, sprawdź spam. Potwierdź go, a potem się zaloguj.",
+      "confirmationResent": "Wysłano ponownie. Sprawdź skrzynkę odbiorczą i folder spam."
     },
     "headers": {
       "recoveryTitle": "Ustaw nowe hasło.",
@@ -112,7 +114,9 @@
       "forgotPassword": "Nie pamiętasz hasła?",
       "createAccountPrompt": "Jesteś tu nowy? Utwórz konto",
       "signInPrompt": "Masz już konto? Zaloguj się",
-      "backToSignIn": "Wróć do logowania"
+      "backToSignIn": "Wróć do logowania",
+      "resendConfirmation": "Wyślij ponownie e-mail z potwierdzeniem",
+      "resendConfirmationWait": "Możesz wysłać go ponownie za minutę"
     },
     "ageRequirement": "Aby korzystać z Binder, musisz mieć co najmniej 18 lat.",
     "google": {
@@ -214,7 +218,8 @@
       "load": "Nie udało się załadować Odkrywaj.",
       "openConversation": "Nie udało się otworzyć rozmowy. Znajdziesz ją w Bindach.",
       "saveDecision": "Nie udało się zapisać decyzji.",
-      "safetyReport": "Nie udało się wysłać zgłoszenia bezpieczeństwa."
+      "safetyReport": "Nie udało się wysłać zgłoszenia bezpieczeństwa.",
+      "undoExpired": "Za późno, aby cofnąć — ta decyzja jest już ostateczna."
     },
     "states": {
       "loadErrorTitle": "Nie udało się załadować Odkrywaj",
@@ -224,7 +229,8 @@
     },
     "location": {
       "title": "Lokalizacja pomaga stworzyć Twoją talię",
-      "message": "Binder używa lokalizacji na pierwszym planie, aby znajdować osoby w pobliżu. Twoja dokładna lokalizacja nigdy nie jest nikomu pokazywana."
+      "message": "Binder używa lokalizacji na pierwszym planie, aby znajdować osoby w pobliżu. Twoja dokładna lokalizacja nigdy nie jest nikomu pokazywana.",
+      "blockedMessage": "Dostęp do lokalizacji jest wyłączony dla Binder. Otwórz ustawienia, zezwól na lokalizację podczas korzystania z aplikacji i wróć."
     },
     "header": {
       "title": "Odkrywaj",
@@ -246,7 +252,21 @@
       "filteredMessage": "Przy standardowych filtrach Binder dostępne są osoby. Zmień swoje filtry, aby zobaczyć, kto pasuje.",
       "genuineEyebrow": "JESTEŚ NA BIEŻĄCO",
       "genuineTitle": "Twoja talia jest na razie pusta.",
-      "genuineMessage": "Obecnie nie ma nowych zatwierdzonych profili pasujących do obu stron. Nowe Binds pojawią się tutaj automatycznie."
+      "genuineMessage": "Obecnie nie ma nowych zatwierdzonych profili pasujących z obu stron. Wróć później lub odśwież — co tydzień dołączają nowe osoby.",
+      "widerEyebrow": "WIĘCEJ OSÓB NIECO DALEJ",
+      "widerTitle": "Obecnie nikogo w Twojej odległości.",
+      "widerMessage": {
+        "one": "1 osoba pasuje do Ciebie w promieniu {distance}. Zwiększ odległość, aby ją zobaczyć.",
+        "few": "{count} osoby pasują do Ciebie w promieniu {distance}. Zwiększ odległość, aby je zobaczyć.",
+        "many": "{count} osób pasuje do Ciebie w promieniu {distance}. Zwiększ odległość, aby je zobaczyć.",
+        "other": "{count} osoby pasuje do Ciebie w promieniu {distance}. Zwiększ odległość, aby je zobaczyć."
+      },
+      "photoPendingEyebrow": "TWOJE ZDJĘCIE JEST SPRAWDZANE",
+      "photoPendingTitle": "Zobaczysz osoby, gdy tylko Twoje zdjęcie zostanie zatwierdzone.",
+      "photoPendingMessage": "Odkrywanie otwiera się tylko dla profili z zatwierdzonym pierwszym zdjęciem. Dostaniesz powiadomienie, gdy sprawdzanie się zakończy.",
+      "photoBlockedEyebrow": "BRAKUJE TWOJEGO PIERWSZEGO ZDJĘCIA",
+      "photoBlockedTitle": "Dodaj zdjęcie, aby zobaczyć osoby.",
+      "photoBlockedMessage": "Twoje pierwsze zdjęcie nie zostało zatwierdzone lub go brakuje. Dodaj nowe w Profilu — Odkrywanie otworzy się, gdy zostanie zatwierdzone."
     },
     "actions": {
       "tryAgain": "Spróbuj ponownie",
@@ -255,7 +275,11 @@
       "bindStamp": "BIND",
       "passStamp": "POMIŃ",
       "reportAndBlock": "Zgłoś i zablokuj",
-      "cancel": "Anuluj"
+      "cancel": "Anuluj",
+      "refresh": "Odśwież",
+      "widenDistance": "Zwiększ odległość",
+      "undoPass": "Przywróć: {name}",
+      "openLocationSettings": "Otwórz ustawienia"
     },
     "accessibility": {
       "openFilters": "Otwórz filtry odkrywania",
@@ -266,7 +290,9 @@
       "bindProfileHint": "Albo przesuń kartę w prawo.",
       "passProfile": "Pomiń profil",
       "passProfileHint": "Albo przesuń kartę w lewo.",
-      "profileSummary": "{name}, {age}, {distance} kilometrów stąd"
+      "profileSummary": "{name}, {age}, {distance} kilometrów stąd",
+      "undoPass": "Cofnij odrzucenie profilu {name} i pokaż go ponownie",
+      "passUndone": "{name} jest z powrotem w Twojej talii."
     },
     "safety": {
       "eyebrow": "BEZPIECZEŃSTWO · {name}",

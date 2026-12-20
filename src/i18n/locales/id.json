@@ -79,12 +79,14 @@
       "passwordLength": "Kata sandi harus terdiri dari setidaknya 8 karakter.",
       "email": "Masukkan alamat email yang valid.",
       "generic": "Terjadi kesalahan. Coba lagi.",
-      "rateLimit": "Terlalu banyak email saat ini. Tunggu sebentar, lalu coba lagi."
+      "rateLimit": "Terlalu banyak email saat ini. Tunggu sebentar, lalu coba lagi.",
+      "emailNotConfirmed": "Email ini belum dikonfirmasi. Buka email konfirmasi (periksa juga folder spam) atau kirim ulang."
     },
     "messages": {
       "passwordChanged": "Kata sandi diubah. Anda sudah masuk.",
       "resetSent": "Jika alamat tersebut memiliki akun, tautan pengaturan ulang sedang dikirim. Buka tautan itu di ponsel ini.",
-      "accountCreated": "Akun dibuat. Konfirmasikan email, lalu masuk."
+      "accountCreated": "Akun dibuat. Kami sudah mengirim email konfirmasi — jika tidak ada di kotak masuk, periksa folder spam. Konfirmasikan, lalu masuk.",
+      "confirmationResent": "Sudah dikirim ulang. Periksa kotak masuk dan folder spam."
     },
     "headers": {
       "recoveryTitle": "Tetapkan kata sandi baru.",
@@ -112,7 +114,9 @@
       "forgotPassword": "Lupa kata sandi?",
       "createAccountPrompt": "Baru di sini? Buat akun",
       "signInPrompt": "Sudah punya akun? Masuk",
-      "backToSignIn": "Kembali ke masuk"
+      "backToSignIn": "Kembali ke masuk",
+      "resendConfirmation": "Kirim ulang email konfirmasi",
+      "resendConfirmationWait": "Kamu bisa mengirim ulang dalam satu menit"
     },
     "ageRequirement": "Anda harus berusia setidaknya 18 tahun untuk menggunakan Binder.",
     "google": {
@@ -210,7 +214,8 @@
       "load": "Tidak dapat memuat Discovery.",
       "openConversation": "Tidak dapat membuka percakapan. Anda akan menemukannya di Matches.",
       "saveDecision": "Tidak dapat menyimpan pilihan Anda.",
-      "safetyReport": "Tidak dapat mengirim laporan keselamatan."
+      "safetyReport": "Tidak dapat mengirim laporan keselamatan.",
+      "undoExpired": "Sudah terlambat untuk membatalkan — keputusan itu sekarang final."
     },
     "states": {
       "loadErrorTitle": "Discovery tidak dapat dimuat",
@@ -220,7 +225,8 @@
     },
     "location": {
       "title": "Lokasi membantu menyusun pilihan Anda",
-      "message": "Binder menggunakan lokasi foreground Anda untuk menemukan orang di sekitar. Lokasi persis Anda tidak pernah ditampilkan kepada siapa pun."
+      "message": "Binder menggunakan lokasi foreground Anda untuk menemukan orang di sekitar. Lokasi persis Anda tidak pernah ditampilkan kepada siapa pun.",
+      "blockedMessage": "Akses lokasi untuk Binder dimatikan. Buka pengaturan, izinkan lokasi saat aplikasi digunakan, lalu kembali."
     },
     "header": {
       "title": "Temukan",
@@ -240,7 +246,19 @@
       "filteredMessage": "Ada orang yang tersedia dengan filter standar Binder. Ubah filter Anda untuk melihat siapa yang cocok.",
       "genuineEyebrow": "ANDA SUDAH MELIHAT SEMUANYA",
       "genuineTitle": "Pilihan Anda kosong untuk saat ini.",
-      "genuineMessage": "Saat ini tidak ada profil baru yang disetujui dan cocok dari kedua sisi. Kecocokan baru akan muncul di sini secara otomatis."
+      "genuineMessage": "Saat ini belum ada profil baru yang disetujui dan cocok untuk kedua pihak. Kembali lagi nanti atau segarkan — orang baru bergabung setiap minggu.",
+      "widerEyebrow": "LEBIH BANYAK ORANG SEDIKIT LEBIH JAUH",
+      "widerTitle": "Saat ini tidak ada siapa pun dalam jarakmu.",
+      "widerMessage": {
+        "one": "1 orang cocok denganmu dalam jarak {distance}. Perluas jarakmu untuk melihatnya.",
+        "other": "{count} orang cocok denganmu dalam jarak {distance}. Perluas jarakmu untuk melihat mereka."
+      },
+      "photoPendingEyebrow": "FOTOMU SEDANG DITINJAU",
+      "photoPendingTitle": "Kamu akan melihat orang setelah fotomu disetujui.",
+      "photoPendingMessage": "Jelajahi hanya terbuka untuk profil dengan foto pertama yang disetujui. Kamu akan mendapat notifikasi setelah peninjauan selesai.",
+      "photoBlockedEyebrow": "FOTO PERTAMAMU TIDAK ADA",
+      "photoBlockedTitle": "Tambahkan foto untuk melihat orang.",
+      "photoBlockedMessage": "Foto pertamamu tidak disetujui atau tidak ada. Unggah yang baru di Profil — Jelajahi terbuka begitu foto itu disetujui."
     },
     "actions": {
       "tryAgain": "Coba lagi",
@@ -249,7 +267,11 @@
       "bindStamp": "BIND",
       "passStamp": "LEWATI",
       "reportAndBlock": "Laporkan & blokir",
-      "cancel": "Batal"
+      "cancel": "Batal",
+      "refresh": "Segarkan",
+      "widenDistance": "Perluas jarak",
+      "undoPass": "Kembalikan {name}",
+      "openLocationSettings": "Buka pengaturan"
     },
     "accessibility": {
       "openFilters": "Buka filter Discovery",
@@ -260,7 +282,9 @@
       "bindProfileHint": "Atau geser kartu ke kanan.",
       "passProfile": "Lewati profil",
       "passProfileHint": "Atau geser kartu ke kiri.",
-      "profileSummary": "{name}, {age}, berjarak {distance} kilometer"
+      "profileSummary": "{name}, {age}, berjarak {distance} kilometer",
+      "undoPass": "Batalkan lewati untuk {name} dan tampilkan profilnya lagi",
+      "passUndone": "{name} kembali ada di pilihanmu."
     },
     "safety": {
       "eyebrow": "KESELAMATAN · {name}",

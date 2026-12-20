@@ -37,7 +37,7 @@ type RemovedMediaRow = { storage_path: string };
 type Phase6Rpc = <T = unknown>(fn: string, args?: Record<string, unknown>) => Promise<{ data: T | null; error: PostgrestError | null }>;
 const phase6Rpc = supabase.rpc.bind(supabase) as unknown as Phase6Rpc;
 
-function parseModerationStatus(value: string): ModerationStatus {
+export function parseModerationStatus(value: string): ModerationStatus {
   if (value === 'pending' || value === 'approved' || value === 'rejected' || value === 'removed') return value;
   throw new Error(`Unexpected profile-media moderation state: ${value}`);
 }

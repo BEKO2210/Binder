@@ -12,6 +12,21 @@ test('a non-empty current count is never described as filtered empty', () => {
   assert.equal(classifyEmptyDiscovery(1, 4), 'genuine');
 });
 
+test('the viewer\'s own photo in review explains an empty deck before anything else', () => {
+  // Measured in production: a new account whose photo was still pending saw
+  // "You're caught up" — the server lets nobody into a deck whose own first
+  // photo is not approved, whatever the filters say.
+  assert.equal(classifyEmptyDiscovery(0, 5, { visibility: 'awaitingReview', widerCount: 9 }), 'photoPending');
+  assert.equal(classifyEmptyDiscovery(0, 0, { visibility: 'blocked' }), 'photoBlocked');
+  assert.equal(classifyEmptyDiscovery(0, 0, { visibility: 'noPhotos' }), 'photoBlocked');
+});
+
+test('a radius too small for the people who exist is named, after filters', () => {
+  assert.equal(classifyEmptyDiscovery(0, 0, { visibility: 'visible', widerCount: 4 }), 'wider');
+  assert.equal(classifyEmptyDiscovery(0, 2, { visibility: 'visible', widerCount: 4 }), 'filtered');
+  assert.equal(classifyEmptyDiscovery(0, 0, { visibility: 'visible', widerCount: 0 }), 'genuine');
+});
+
 test('freshly applied filters decide the emptiness message, not the ones still in state', () => {
   // The measured failure: applying "no women" emptied the deck, but the count
   // ran with the previous values, so the screen claimed the deck was simply

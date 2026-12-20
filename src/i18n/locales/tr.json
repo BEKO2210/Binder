@@ -79,12 +79,14 @@
       "passwordLength": "Parola en az 8 karakter olmalıdır.",
       "email": "Geçerli bir e-posta adresi girin.",
       "generic": "Bir şeyler ters gitti. Tekrar deneyin.",
-      "rateLimit": "Şu anda çok fazla e-posta gönderildi. Bir dakika bekleyip tekrar dene."
+      "rateLimit": "Şu anda çok fazla e-posta gönderildi. Bir dakika bekleyip tekrar dene.",
+      "emailNotConfirmed": "Bu e-posta henüz onaylanmadı. Onay e-postasını aç (spam klasörüne de bak) veya tekrar gönder."
     },
     "messages": {
       "passwordChanged": "Parola değiştirildi. Giriş yaptınız.",
       "resetSent": "Bu adresin bir hesabı varsa sıfırlama bağlantısı yolda. Bu telefonda açın.",
-      "accountCreated": "Hesap oluşturuldu. E-postayı doğrulayın, ardından giriş yapın."
+      "accountCreated": "Hesap oluşturuldu. Sana bir onay e-postası gönderdik — gelen kutunda değilse spam klasörüne bak. Onayla, sonra giriş yap.",
+      "confirmationResent": "Tekrar gönderildi. Gelen kutunu ve spam klasörünü kontrol et."
     },
     "headers": {
       "recoveryTitle": "Yeni bir parola belirleyin.",
@@ -112,7 +114,9 @@
       "forgotPassword": "Parolanızı mı unuttunuz?",
       "createAccountPrompt": "Yeni misiniz? Hesap oluşturun",
       "signInPrompt": "Zaten hesabınız var mı? Giriş yapın",
-      "backToSignIn": "Girişe dön"
+      "backToSignIn": "Girişe dön",
+      "resendConfirmation": "Onay e-postasını tekrar gönder",
+      "resendConfirmationWait": "Bir dakika sonra tekrar gönderebilirsin"
     },
     "ageRequirement": "Binder'ı kullanmak için en az 18 yaşında olmalısınız.",
     "google": {
@@ -210,7 +214,8 @@
       "load": "Keşfet yüklenemedi.",
       "openConversation": "Konuşma açılamadı. Binds bölümünde bulabilirsiniz.",
       "saveDecision": "Kararınız kaydedilemedi.",
-      "safetyReport": "Güvenlik bildirimi gönderilemedi."
+      "safetyReport": "Güvenlik bildirimi gönderilemedi.",
+      "undoExpired": "Geri almak için çok geç — bu karar artık kesin."
     },
     "states": {
       "loadErrorTitle": "Keşfet yüklenemedi",
@@ -220,7 +225,8 @@
     },
     "location": {
       "title": "Konum, listenizi oluşturmaya yardımcı olur",
-      "message": "Binder yakındaki kişileri bulmak için ön plandaki konumunuzu kullanır. Kesin konumunuz hiç kimseye gösterilmez."
+      "message": "Binder yakındaki kişileri bulmak için ön plandaki konumunuzu kullanır. Kesin konumunuz hiç kimseye gösterilmez.",
+      "blockedMessage": "Binder için konum erişimi kapalı. Ayarları aç, uygulamayı kullanırken konuma izin ver ve geri dön."
     },
     "header": {
       "title": "Keşfet",
@@ -240,7 +246,19 @@
       "filteredMessage": "Binder'ın standart filtreleriyle uygun kişiler var. Kimlerin uyduğunu görmek için filtrelerinizi değiştirin.",
       "genuineEyebrow": "GÜNCELSİNİZ",
       "genuineTitle": "Listeniz şimdilik boş.",
-      "genuineMessage": "Şu anda her iki tarafa da uyan yeni onaylı profil yok. Yeni eşleşmeler burada otomatik olarak görünecek."
+      "genuineMessage": "Şu anda iki taraf için de uygun yeni onaylı profil yok. Daha sonra tekrar bak veya yenile — her hafta yeni kişiler katılıyor.",
+      "widerEyebrow": "BİRAZ DAHA UZAKTA DAHA FAZLA KİŞİ VAR",
+      "widerTitle": "Şu anda mesafen içinde kimse yok.",
+      "widerMessage": {
+        "one": "{distance} içinde sana uygun 1 kişi var. Görmek için mesafeni genişlet.",
+        "other": "{distance} içinde sana uygun {count} kişi var. Görmek için mesafeni genişlet."
+      },
+      "photoPendingEyebrow": "FOTOĞRAFIN İNCELENİYOR",
+      "photoPendingTitle": "Fotoğrafın onaylanınca kişileri göreceksin.",
+      "photoPendingMessage": "Keşfet yalnızca ilk fotoğrafı onaylanmış profillere açılır. İnceleme bitince bildirim alacaksın.",
+      "photoBlockedEyebrow": "İLK FOTOĞRAFIN EKSİK",
+      "photoBlockedTitle": "Kişileri görmek için bir fotoğraf ekle.",
+      "photoBlockedMessage": "İlk fotoğrafın onaylanmadı veya eksik. Profil bölümünden yenisini yükle — onaylanır onaylanmaz Keşfet açılır."
     },
     "actions": {
       "tryAgain": "Tekrar dene",
@@ -249,7 +267,11 @@
       "bindStamp": "BIND",
       "passStamp": "GEÇ",
       "reportAndBlock": "Bildir ve engelle",
-      "cancel": "İptal"
+      "cancel": "İptal",
+      "refresh": "Yenile",
+      "widenDistance": "Mesafeyi genişlet",
+      "undoPass": "{name} geri getir",
+      "openLocationSettings": "Ayarları aç"
     },
     "accessibility": {
       "openFilters": "Keşfet filtrelerini aç",
@@ -260,7 +282,9 @@
       "bindProfileHint": "Ya da kartı sağa kaydır.",
       "passProfile": "Profili geç",
       "passProfileHint": "Ya da kartı sola kaydır.",
-      "profileSummary": "{name}, {age}, {distance} kilometre uzakta"
+      "profileSummary": "{name}, {age}, {distance} kilometre uzakta",
+      "undoPass": "{name} için verdiğin geç kararını geri al ve profili tekrar göster",
+      "passUndone": "{name} tekrar listende."
     },
     "safety": {
       "eyebrow": "GÜVENLİK · {name}",
