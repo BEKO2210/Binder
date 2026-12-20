@@ -79,12 +79,14 @@
       "passwordLength": "密码至少需要 8 个字符。",
       "email": "请输入有效的邮箱地址。",
       "generic": "出现错误。请重试。",
-      "rateLimit": "当前邮件发送过多。请稍等片刻后重试。"
+      "rateLimit": "当前邮件发送过多。请稍等片刻后重试。",
+      "emailNotConfirmed": "此邮箱尚未确认。请打开确认邮件（也请查看垃圾邮件文件夹）或重新发送。"
     },
     "messages": {
       "passwordChanged": "密码已更改。你已登录。",
       "resetSent": "如果该地址对应一个账户，重置链接正在发送。请在这台手机上打开。",
-      "accountCreated": "账户已创建。请确认邮箱，然后登录。"
+      "accountCreated": "账号已创建。我们已发送确认邮件——如果收件箱里没有，请查看垃圾邮件文件夹。确认后再登录。",
+      "confirmationResent": "已重新发送。请查看收件箱和垃圾邮件文件夹。"
     },
     "headers": {
       "recoveryTitle": "设置新密码。",
@@ -112,7 +114,9 @@
       "forgotPassword": "忘记密码？",
       "createAccountPrompt": "第一次来？创建账户",
       "signInPrompt": "已有账户？登录",
-      "backToSignIn": "返回登录"
+      "backToSignIn": "返回登录",
+      "resendConfirmation": "重新发送确认邮件",
+      "resendConfirmationWait": "一分钟后可以重新发送"
     },
     "ageRequirement": "你必须年满 18 岁才能使用 Binder。",
     "google": {
@@ -210,7 +214,8 @@
       "load": "无法加载发现。",
       "openConversation": "无法打开聊天。你可以在 Binds 中找到它。",
       "saveDecision": "无法保存你的选择。",
-      "safetyReport": "无法提交安全举报。"
+      "safetyReport": "无法提交安全举报。",
+      "undoExpired": "已来不及撤销——这个决定现已生效。"
     },
     "states": {
       "loadErrorTitle": "无法加载发现",
@@ -220,7 +225,8 @@
     },
     "location": {
       "title": "位置可帮助生成你的推荐卡组",
-      "message": "Binder 会在应用使用期间使用你的位置来寻找附近的人。你的精确位置绝不会展示给任何人。"
+      "message": "Binder 会在应用使用期间使用你的位置来寻找附近的人。你的精确位置绝不会展示给任何人。",
+      "blockedMessage": "Binder 的位置权限已关闭。请打开设置，允许在使用应用期间访问位置，然后返回。"
     },
     "header": {
       "title": "发现",
@@ -240,7 +246,19 @@
       "filteredMessage": "使用 Binder 的默认筛选条件时还有可推荐的人。调整筛选条件即可查看。",
       "genuineEyebrow": "你已经看完了",
       "genuineTitle": "目前没有新的推荐。",
-      "genuineMessage": "当前没有新的已审核资料同时符合双方条件。新的匹配资料出现后会自动显示在这里。"
+      "genuineMessage": "目前没有双方条件都符合的新审核通过资料。稍后再来看看或刷新一下——每周都有新的人加入。",
+      "widerEyebrow": "稍远一些还有更多人",
+      "widerTitle": "目前你的距离范围内没有人。",
+      "widerMessage": {
+        "one": "{distance}范围内有 1 人与你匹配。扩大距离即可看到。",
+        "other": "{distance}范围内有 {count} 人与你匹配。扩大距离即可看到。"
+      },
+      "photoPendingEyebrow": "你的照片正在审核",
+      "photoPendingTitle": "照片审核通过后，你就能看到其他人。",
+      "photoPendingMessage": "只有第一张照片审核通过的资料才能使用探索。审核完成后你会收到通知。",
+      "photoBlockedEyebrow": "缺少你的第一张照片",
+      "photoBlockedTitle": "添加照片即可看到其他人。",
+      "photoBlockedMessage": "你的第一张照片未通过审核或缺失。请在“资料”中上传新照片——审核通过后探索就会开放。"
     },
     "actions": {
       "tryAgain": "重试",
@@ -249,7 +267,11 @@
       "bindStamp": "BIND",
       "passStamp": "跳过",
       "reportAndBlock": "举报并屏蔽",
-      "cancel": "取消"
+      "cancel": "取消",
+      "refresh": "刷新",
+      "widenDistance": "扩大距离",
+      "undoPass": "找回 {name}",
+      "openLocationSettings": "打开设置"
     },
     "accessibility": {
       "openFilters": "打开发现筛选条件",
@@ -260,7 +282,9 @@
       "bindProfileHint": "也可以把卡片向右滑动。",
       "passProfile": "跳过该资料",
       "passProfileHint": "也可以把卡片向左滑动。",
-      "profileSummary": "{name}，{age} 岁，距离 {distance} 公里"
+      "profileSummary": "{name}，{age} 岁，距离 {distance} 公里",
+      "undoPass": "撤销对 {name} 的跳过并重新显示资料",
+      "passUndone": "{name} 已回到你的推荐卡组。"
     },
     "safety": {
       "eyebrow": "安全 · {name}",

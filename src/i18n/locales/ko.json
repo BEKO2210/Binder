@@ -79,12 +79,14 @@
       "passwordLength": "비밀번호는 최소 8자여야 합니다.",
       "email": "올바른 이메일 주소를 입력하세요.",
       "generic": "문제가 발생했습니다. 다시 시도하세요.",
-      "rateLimit": "지금은 이메일이 너무 많이 전송되었습니다. 잠시 후 다시 시도해 주세요."
+      "rateLimit": "지금은 이메일이 너무 많이 전송되었습니다. 잠시 후 다시 시도해 주세요.",
+      "emailNotConfirmed": "이 이메일은 아직 확인되지 않았습니다. 확인 이메일을 열거나(스팸함도 확인하세요) 다시 보내세요."
     },
     "messages": {
       "passwordChanged": "비밀번호가 변경되었습니다. 로그인된 상태입니다.",
       "resetSent": "해당 주소에 계정이 있다면 재설정 링크를 보냈습니다. 이 휴대전화에서 열어주세요.",
-      "accountCreated": "계정이 생성되었습니다. 이메일을 확인한 뒤 로그인하세요."
+      "accountCreated": "계정이 만들어졌습니다. 확인 이메일을 보냈어요. 받은편지함에 없다면 스팸함을 확인하세요. 확인한 뒤 로그인하세요.",
+      "confirmationResent": "다시 보냈습니다. 받은편지함과 스팸함을 확인하세요."
     },
     "headers": {
       "recoveryTitle": "새 비밀번호를 설정하세요.",
@@ -112,7 +114,9 @@
       "forgotPassword": "비밀번호를 잊으셨나요?",
       "createAccountPrompt": "처음이신가요? 계정 만들기",
       "signInPrompt": "이미 계정이 있나요? 로그인",
-      "backToSignIn": "로그인으로 돌아가기"
+      "backToSignIn": "로그인으로 돌아가기",
+      "resendConfirmation": "확인 이메일 다시 보내기",
+      "resendConfirmationWait": "1분 후에 다시 보낼 수 있어요"
     },
     "ageRequirement": "Binder를 사용하려면 만 18세 이상이어야 합니다.",
     "google": {
@@ -210,7 +214,8 @@
       "load": "Discovery를 불러오지 못했습니다.",
       "openConversation": "대화를 열지 못했습니다. Matches에서 찾을 수 있습니다.",
       "saveDecision": "선택을 저장하지 못했습니다.",
-      "safetyReport": "안전 신고를 제출하지 못했습니다."
+      "safetyReport": "안전 신고를 제출하지 못했습니다.",
+      "undoExpired": "되돌리기엔 너무 늦었습니다. 이 결정은 이제 확정되었습니다."
     },
     "states": {
       "loadErrorTitle": "Discovery를 불러오지 못했습니다",
@@ -220,7 +225,8 @@
     },
     "location": {
       "title": "위치 정보로 더 가까운 사람을 찾을 수 있습니다",
-      "message": "Binder는 주변 사람을 찾기 위해 앱 사용 중 위치 정보를 사용합니다. 정확한 위치는 다른 사람에게 절대 표시되지 않습니다."
+      "message": "Binder는 주변 사람을 찾기 위해 앱 사용 중 위치 정보를 사용합니다. 정확한 위치는 다른 사람에게 절대 표시되지 않습니다.",
+      "blockedMessage": "Binder의 위치 접근이 꺼져 있습니다. 설정을 열고 앱 사용 중 위치를 허용한 뒤 돌아오세요."
     },
     "header": {
       "title": "발견하기",
@@ -240,7 +246,19 @@
       "filteredMessage": "Binder 기본 필터에서는 만날 수 있는 사람이 있습니다. 필터를 바꿔 확인해 보세요.",
       "genuineEyebrow": "지금은 모두 확인했습니다",
       "genuineTitle": "현재 새로운 추천이 없습니다.",
-      "genuineMessage": "지금은 서로의 조건에 맞는 새 승인 프로필이 없습니다. 새로운 후보가 생기면 자동으로 여기에 표시됩니다."
+      "genuineMessage": "지금은 서로 조건이 맞는 새로운 승인 프로필이 없습니다. 나중에 다시 확인하거나 새로고침하세요. 매주 새로운 사람이 가입합니다.",
+      "widerEyebrow": "조금 더 먼 곳에 더 많은 사람이 있어요",
+      "widerTitle": "지금은 설정한 거리 안에 아무도 없습니다.",
+      "widerMessage": {
+        "one": "{distance} 이내에 나와 맞는 사람이 1명 있습니다. 거리를 넓히면 볼 수 있어요.",
+        "other": "{distance} 이내에 나와 맞는 사람이 {count}명 있습니다. 거리를 넓히면 볼 수 있어요."
+      },
+      "photoPendingEyebrow": "사진을 검토 중입니다",
+      "photoPendingTitle": "사진이 승인되면 사람들을 볼 수 있어요.",
+      "photoPendingMessage": "탐색은 첫 번째 사진이 승인된 프로필에만 열립니다. 검토가 끝나면 알림을 보내드려요.",
+      "photoBlockedEyebrow": "첫 번째 사진이 없습니다",
+      "photoBlockedTitle": "사람들을 보려면 사진을 추가하세요.",
+      "photoBlockedMessage": "첫 번째 사진이 승인되지 않았거나 없습니다. 프로필에서 새 사진을 올리세요. 승인되면 바로 탐색이 열립니다."
     },
     "actions": {
       "tryAgain": "다시 시도",
@@ -249,7 +267,11 @@
       "bindStamp": "BIND",
       "passStamp": "패스",
       "reportAndBlock": "신고 및 차단",
-      "cancel": "취소"
+      "cancel": "취소",
+      "refresh": "새로고침",
+      "widenDistance": "거리 넓히기",
+      "undoPass": "{name} 되돌리기",
+      "openLocationSettings": "설정 열기"
     },
     "accessibility": {
       "openFilters": "Discovery 필터 열기",
@@ -260,7 +282,9 @@
       "bindProfileHint": "카드를 오른쪽으로 밀어도 됩니다.",
       "passProfile": "프로필 패스",
       "passProfileHint": "카드를 왼쪽으로 밀어도 됩니다.",
-      "profileSummary": "{name}, {age}세, {distance}킬로미터 거리"
+      "profileSummary": "{name}, {age}세, {distance}킬로미터 거리",
+      "undoPass": "{name}님 넘기기를 취소하고 프로필을 다시 표시",
+      "passUndone": "{name}님이 다시 추천에 표시됩니다."
     },
     "safety": {
       "eyebrow": "안전 · {name}",

@@ -79,12 +79,14 @@
       "passwordLength": "La password deve contenere almeno 8 caratteri.",
       "email": "Inserisci un indirizzo email valido.",
       "generic": "Qualcosa è andato storto. Riprova.",
-      "rateLimit": "Troppe email in questo momento. Aspetta un minuto e riprova."
+      "rateLimit": "Troppe email in questo momento. Aspetta un minuto e riprova.",
+      "emailNotConfirmed": "Questa email non è ancora confermata. Apri l'email di conferma (controlla anche lo spam) o inviala di nuovo."
     },
     "messages": {
       "passwordChanged": "Password modificata. Hai effettuato l'accesso.",
       "resetSent": "Se esiste un account associato a questo indirizzo, il link per reimpostare la password è in arrivo. Aprilo su questo telefono.",
-      "accountCreated": "Account creato. Conferma l'email, quindi accedi."
+      "accountCreated": "Account creato. Ti abbiamo inviato un'email di conferma: se non è nella posta in arrivo, controlla lo spam. Confermala, poi accedi.",
+      "confirmationResent": "Inviata di nuovo. Controlla la posta in arrivo e lo spam."
     },
     "headers": {
       "recoveryTitle": "Imposta una nuova password.",
@@ -112,7 +114,9 @@
       "forgotPassword": "Password dimenticata?",
       "createAccountPrompt": "Sei nuovo? Crea un account",
       "signInPrompt": "Hai già un account? Accedi",
-      "backToSignIn": "Torna all'accesso"
+      "backToSignIn": "Torna all'accesso",
+      "resendConfirmation": "Invia di nuovo l'email di conferma",
+      "resendConfirmationWait": "Potrai inviarla di nuovo tra un minuto"
     },
     "ageRequirement": "Devi avere almeno 18 anni per usare Binder.",
     "google": {
@@ -212,7 +216,8 @@
       "load": "Impossibile caricare Scopri.",
       "openConversation": "Impossibile aprire la conversazione. La troverai in Binds.",
       "saveDecision": "Impossibile salvare la tua scelta.",
-      "safetyReport": "Impossibile inviare la segnalazione di sicurezza."
+      "safetyReport": "Impossibile inviare la segnalazione di sicurezza.",
+      "undoExpired": "Troppo tardi per annullare: questa scelta ora è definitiva."
     },
     "states": {
       "loadErrorTitle": "Scopri non è stato caricato",
@@ -222,7 +227,8 @@
     },
     "location": {
       "title": "La posizione aiuta a creare la tua selezione",
-      "message": "Binder usa la tua posizione in primo piano per trovare persone nelle vicinanze. La tua posizione esatta non viene mai mostrata a nessuno."
+      "message": "Binder usa la tua posizione in primo piano per trovare persone nelle vicinanze. La tua posizione esatta non viene mai mostrata a nessuno.",
+      "blockedMessage": "L'accesso alla posizione è disattivato per Binder. Apri le impostazioni, consenti la posizione durante l'uso dell'app e torna qui."
     },
     "header": {
       "title": "Scopri",
@@ -243,7 +249,20 @@
       "filteredMessage": "Ci sono persone disponibili con i filtri standard di Binder. Modifica i tuoi per vedere chi corrisponde.",
       "genuineEyebrow": "SEI IN PARI",
       "genuineTitle": "La tua selezione è vuota per ora.",
-      "genuineMessage": "Al momento non ci sono nuovi profili approvati compatibili da entrambe le parti. Nuove persone compariranno qui automaticamente."
+      "genuineMessage": "Al momento non ci sono nuovi profili approvati che vadano bene per entrambi. Torna più tardi o aggiorna: ogni settimana arrivano persone nuove.",
+      "widerEyebrow": "PIÙ PERSONE UN PO' PIÙ LONTANO",
+      "widerTitle": "Al momento non c'è nessuno entro la tua distanza.",
+      "widerMessage": {
+        "one": "1 persona fa per te entro {distance}. Amplia la distanza per vederla.",
+        "many": "{count} persone fanno per te entro {distance}. Amplia la distanza per vederle.",
+        "other": "{count} persone fanno per te entro {distance}. Amplia la distanza per vederle."
+      },
+      "photoPendingEyebrow": "LA TUA FOTO È IN REVISIONE",
+      "photoPendingTitle": "Vedrai le persone appena la tua foto sarà approvata.",
+      "photoPendingMessage": "Scopri si apre solo ai profili con la prima foto approvata. Riceverai una notifica quando la revisione sarà finita.",
+      "photoBlockedEyebrow": "MANCA LA TUA PRIMA FOTO",
+      "photoBlockedTitle": "Aggiungi una foto per vedere le persone.",
+      "photoBlockedMessage": "La tua prima foto non è stata approvata o manca. Caricane una nuova in Profilo: Scopri si apre appena viene approvata."
     },
     "actions": {
       "tryAgain": "Riprova",
@@ -252,7 +271,11 @@
       "bindStamp": "BIND",
       "passStamp": "PASSA",
       "reportAndBlock": "Segnala e blocca",
-      "cancel": "Annulla"
+      "cancel": "Annulla",
+      "refresh": "Aggiorna",
+      "widenDistance": "Amplia la distanza",
+      "undoPass": "Recupera {name}",
+      "openLocationSettings": "Apri impostazioni"
     },
     "accessibility": {
       "openFilters": "Apri i filtri di scoperta",
@@ -263,7 +286,9 @@
       "bindProfileHint": "Oppure trascina la scheda verso destra.",
       "passProfile": "Passa questo profilo",
       "passProfileHint": "Oppure trascina la scheda verso sinistra.",
-      "profileSummary": "{name}, {age} anni, a {distance} chilometri di distanza"
+      "profileSummary": "{name}, {age} anni, a {distance} chilometri di distanza",
+      "undoPass": "Annulla lo scarto di {name} e mostra di nuovo il profilo",
+      "passUndone": "{name} è di nuovo nella tua selezione."
     },
     "safety": {
       "eyebrow": "SICUREZZA · {name}",

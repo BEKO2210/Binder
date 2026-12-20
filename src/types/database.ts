@@ -652,6 +652,10 @@ export type Database = {
           target_user_id: string
         }[]
       }
+      undo_my_pass: {
+        Args: { p_target_user_id: string }
+        Returns: boolean
+      }
       register_push_token: {
         Args: { p_installation_id: string; p_platform: string; p_token: string }
         Returns: string

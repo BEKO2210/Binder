@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { AppState, BackHandler, Image, PixelRatio, ScrollView, View, useWindowDimensions } from 'react-native';
+import { AppState, BackHandler, Image, Linking, PixelRatio, ScrollView, View, useWindowDimensions } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { Extrapolation, FadeIn, FadeOut, interpolate, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 
@@ -14,10 +14,10 @@ import { MotionPressable as Pressable } from '../components/ui';
 import { BinderBrand, BinderButton, BinderCard, BinderChip, BinderIcon, BinderIconButton, BinderScreenHeader, BinderText, ScreenState } from '../components/ui';
 import { fetchMatches, type MatchSummary } from '../lib/conversation';
 import { announce } from '../lib/announce';
-import { countDiscoveryCandidates, fetchDiscoveryBatch, loadAttributeFilterCount, loadDiscoveryPreferences, recordDecision, refreshDiscoveryLocation, type DiscoveryProfile } from '../lib/discovery';
+import { canAskForLocationAgain, countDiscoveryCandidates, fetchDiscoveryBatch, loadAttributeFilterCount, loadDiscoveryPreferences, loadMyDiscoveryVisibility, recordDecision, refreshDiscoveryLocation, undoPass, type DiscoveryProfile } from '../lib/discovery';
 import { classifyEmptyDiscovery, filterValuesToCountWith, type EmptyDiscoveryKind } from '../lib/discoveryAvailability';
 import { deckIsCovered, discoveryLoadingVisible } from '../lib/discoveryOverlays';
-import { advanceDeck, decideSwipe, discoveryDeckPhysics, resistedTranslation, stampProgress, stampScale, type SwipeDirection } from '../lib/discoveryDeck';
+import { advanceDeck, decideSwipe, discoveryDeckPhysics, isUndoWindowOpen, resistedTranslation, stampProgress, stampScale, type SwipeDirection } from '../lib/discoveryDeck';
 import { formatCount, formatDistanceKm, upperCase } from '../lib/format';
 import { listMyProfileMedia } from '../lib/media';
 import { matchCelebrationPhotoUrls } from '../lib/matchCelebrationAssets';
@@ -66,6 +66,8 @@ const DISCOVERY_DEADLINE_MS = 12_000;
 // unlocked takes longer than any request does. Measured on the S23 — twelve
 // seconds turned a normal first start into "Binder hat zu lange gebraucht".
 const DISCOVERY_LOCATION_DEADLINE_MS = 30_000;
+// The server's own ceiling for a discovery radius (count_discovery_candidates).
+const MAX_DISCOVERY_DISTANCE_KM = 500;
 
 export default function DiscoveryScreen({ onOpenMatch, onSessionExpired }: { onOpenMatch?: (match: MatchSummary) => void; onSessionExpired: () => void }) {
   const { theme, reduceMotion, locale, t, tCount } = useBinderTheme();
@@ -104,6 +106,14 @@ export default function DiscoveryScreen({ onOpenMatch, onSessionExpired }: { onO
   const [attributeFilterCount, setAttributeFilterCount] = useState(0);
   const [emptyKind, setEmptyKind] = useState<EmptyDiscoveryKind | null>(null);
   const [locationPermissionDenied, setLocationPermissionDenied] = useState(false);
+  // Android no longer shows the dialog after the second refusal; the button
+  // then has to open the app's settings page instead of asking into the void.
+  const [locationBlocked, setLocationBlocked] = useState(false);
+  const [widerCount, setWiderCount] = useState(0);
+  // The last pass, while it can still be taken back. A slip of the thumb used
+  // to remove somebody for good — in a pool this small, that is a person.
+  const [lastPass, setLastPass] = useState<{ profile: DiscoveryProfile; at: number } | null>(null);
+  const [undoBusy, setUndoBusy] = useState(false);
   const [safetyOpen, setSafetyOpen] = useState(false);
   const [safetyReason, setSafetyReason] = useState<DiscoveryReportReason | null>(null);
   const [safetyBusy, setSafetyBusy] = useState(false);
@@ -128,10 +138,24 @@ export default function DiscoveryScreen({ onOpenMatch, onSessionExpired }: { onO
   const discoveryReloadDeferred = useRef(false);
   const flushing = useRef(false);
   const conversationGate = useRef(openGate());
+  const deckSize = useRef(0);
+  const lateFixHandled = useRef(false);
+  const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => { deckSize.current = profiles.length; }, [profiles]);
   useEffect(() => () => {
     mounted.current = false;
     if (celebrationTimer.current) clearTimeout(celebrationTimer.current);
+    if (undoTimer.current) clearTimeout(undoTimer.current);
   }, []);
+
+  // A position that arrives after the deck was built is only news when the
+  // deck came back empty — the first session of a new account, which has no
+  // position on the server yet. Rebuild once, not on every late fix.
+  function onLateLocationFix() {
+    if (!mounted.current || lateFixHandled.current || deckSize.current > 0) return;
+    lateFixHandled.current = true;
+    void loadDiscovery(false);
+  }
 
   // appliedValues: what the filter sheet just saved. Without it the reload
   // counts with the values still in state and explains the empty deck wrongly.
@@ -142,8 +166,12 @@ export default function DiscoveryScreen({ onOpenMatch, onSessionExpired }: { onO
     setError(null);
     setLocationPermissionDenied(false);
     try {
-      if (refreshLocation && !await withDeadline(refreshDiscoveryLocation(), DISCOVERY_LOCATION_DEADLINE_MS)) {
-        if (current()) setLocationPermissionDenied(true);
+      if (refreshLocation && !await withDeadline(refreshDiscoveryLocation(onLateLocationFix), DISCOVERY_LOCATION_DEADLINE_MS)) {
+        const askAgain = await canAskForLocationAgain().catch(() => true);
+        if (current()) {
+          setLocationBlocked(!askAgain);
+          setLocationPermissionDenied(true);
+        }
         return;
       }
       // The first request after a cold start has to wake the server as well as
@@ -167,13 +195,20 @@ export default function DiscoveryScreen({ onOpenMatch, onSessionExpired }: { onO
         // Same ceiling as everything else that holds the loading state: a
         // socket that stalls here left the deck under its own overlay forever,
         // with no error and no way to retry.
-        const [currentCount, standardCount] = await Promise.all([
+        // The widest distance answers the question most empty decks actually
+        // have: are there people at all, just further away? Asked only when
+        // the radius is not already at its maximum.
+        const widest = { ...values, distance: MAX_DISCOVERY_DISTANCE_KM };
+        const [currentCount, standardCount, wider, visibility] = await Promise.all([
           withDeadline(countDiscoveryCandidates(values), DISCOVERY_DEADLINE_MS),
-          withDeadline(countDiscoveryCandidates(discoveryDefaults), DISCOVERY_DEADLINE_MS),
+          withDeadline(countDiscoveryCandidates(discoveryDefaults, true), DISCOVERY_DEADLINE_MS),
+          values.distance < MAX_DISCOVERY_DISTANCE_KM ? withDeadline(countDiscoveryCandidates(widest), DISCOVERY_DEADLINE_MS) : Promise.resolve(0),
+          withDeadline(loadMyDiscoveryVisibility(), DISCOVERY_DEADLINE_MS).catch(() => undefined),
         ]);
         if (!current()) return;
         setFilterValues(values);
-        setEmptyKind(classifyEmptyDiscovery(currentCount, standardCount));
+        setWiderCount(wider);
+        setEmptyKind(classifyEmptyDiscovery(currentCount, standardCount, { visibility, widerCount: wider }));
       } else setEmptyKind(null);
     } catch (cause) {
       if (!current()) return;
@@ -367,11 +402,57 @@ export default function DiscoveryScreen({ onOpenMatch, onSessionExpired }: { onO
     }
 
     if (outcome.matched) await haptic('match');
+    if (direction === 'left') rememberPass(current);
     finishDismiss(current, outcome.matched);
 
     const reload = shouldReloadDeck(profiles.length, outcome.matched);
     if (reload === 'after-celebration') discoveryReloadDeferred.current = true;
     else if (reload === 'now') void loadDiscovery(false);
+  }
+
+  function rememberPass(passed: DiscoveryProfile) {
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+    setLastPass({ profile: passed, at: Date.now() });
+    undoTimer.current = setTimeout(() => { if (mounted.current) setLastPass(null); }, discoveryDeckPhysics.undoWindowMs);
+  }
+
+  // Puts the last passed card back on top. A pass still waiting in the offline
+  // queue never reached the server and only has to leave the queue; one the
+  // server has needs it taken back there, inside the server's own window.
+  async function undoLastPass() {
+    const passed = lastPass;
+    if (!passed || undoBusy || !isUndoWindowOpen(passed.at, Date.now())) return;
+    setUndoBusy(true);
+    try {
+      const queued = await withQueueLock(async () => {
+        const pending = await loadPending();
+        if (!pending.some((entry) => entry.targetUserId === passed.profile.id)) return null;
+        const next = removePending(pending, passed.profile.id);
+        await savePending(next);
+        return next;
+      });
+      const restored = queued !== null || await withDeadline(undoPass(passed.profile.id), DISCOVERY_DEADLINE_MS);
+      if (!mounted.current) return;
+      if (queued) setPendingCount(queued.length);
+      if (restored) {
+        if (undoTimer.current) clearTimeout(undoTimer.current);
+        setLastPass(null);
+        setEmptyKind(null);
+        setProfiles((value) => [passed.profile, ...value.filter((item) => item.id !== passed.profile.id)]);
+        void haptic('impact');
+        announce(t('discovery.accessibility.passUndone', { name: passed.profile.name }));
+      } else {
+        setLastPass(null);
+        setError({ kind: 'conflict', messageKey: 'discovery.errors.undoExpired', recovery: 'refresh', retryable: false });
+      }
+    } catch (cause) {
+      if (!mounted.current) return;
+      const failure = classifyError(cause);
+      if (failure.kind === 'permission-denied') onSessionExpired();
+      else setError(failure);
+    } finally {
+      if (mounted.current) setUndoBusy(false);
+    }
   }
 
   // The card flies out immediately for instant feel; it is only REMOVED from
@@ -564,7 +645,7 @@ export default function DiscoveryScreen({ onOpenMatch, onSessionExpired }: { onO
     buttonStamp.value = reduceMotion ? target : withTiming(target, { duration: theme.motion.standard });
   }
 
-  if (locationPermissionDenied) return <ScreenState kind="permission" icon="discover" title={t('discovery.location.title')} message={t('discovery.location.message')} actionLabel={t('discovery.actions.allowLocation')} onAction={() => void loadDiscovery(true)} />;
+  if (locationPermissionDenied) return <ScreenState kind="permission" icon="discover" title={t('discovery.location.title')} message={t(locationBlocked ? 'discovery.location.blockedMessage' : 'discovery.location.message')} actionLabel={t(locationBlocked ? 'discovery.actions.openLocationSettings' : 'discovery.actions.allowLocation')} onAction={() => { if (locationBlocked) void Linking.openSettings().catch(() => undefined); else void loadDiscovery(true); }} secondaryActionLabel={locationBlocked ? t('discovery.actions.tryAgain') : undefined} onSecondaryAction={locationBlocked ? () => void loadDiscovery(true) : undefined} />;
 
   if (error && profiles.length === 0) {
     return <ScreenState kind={error.kind === 'offline' ? 'offline' : 'error'} icon="retry" title={error.kind === 'offline' ? t('discovery.states.offlineTitle') : t('discovery.states.loadErrorTitle')} message={error.kind === 'offline' ? t('discovery.states.offlineMessage') : t(error.messageKey)} actionLabel={t('discovery.actions.tryAgain')} onAction={() => void loadDiscovery(true)} />;
@@ -583,10 +664,11 @@ export default function DiscoveryScreen({ onOpenMatch, onSessionExpired }: { onO
       <View style={{ flex: 1, marginHorizontal: theme.spacing.x4, marginTop: theme.spacing.x1, marginBottom: theme.spacing.x3, justifyContent: 'center' }}>
         {!profile ? (
           <BinderCard>
-            <BinderText variant="micro" tone="accent">{t(emptyKind === 'filtered' ? 'discovery.empty.filteredEyebrow' : 'discovery.empty.genuineEyebrow')}</BinderText>
-            <BinderText variant="heading" style={{ marginTop: theme.spacing.x2 }}>{t(emptyKind === 'filtered' ? 'discovery.empty.filteredTitle' : 'discovery.empty.genuineTitle')}</BinderText>
-            <BinderText variant="body" tone="secondary" style={{ marginTop: theme.spacing.x3 }}>{t(emptyKind === 'filtered' ? 'discovery.empty.filteredMessage' : 'discovery.empty.genuineMessage')}</BinderText>
-            {emptyKind === 'filtered' ? <BinderButton label={t('discovery.actions.changeFilters')} icon="discover" onPress={() => setFiltersOpen(true)} style={{ marginTop: theme.spacing.x5 }} /> : null}
+            <BinderText variant="micro" tone={emptyKind === 'photoBlocked' ? 'destructive' : emptyKind === 'photoPending' ? 'warning' : 'accent'}>{t(`discovery.empty.${emptyKind ?? 'genuine'}Eyebrow`)}</BinderText>
+            <BinderText variant="heading" style={{ marginTop: theme.spacing.x2 }}>{t(`discovery.empty.${emptyKind ?? 'genuine'}Title`)}</BinderText>
+            <BinderText variant="body" tone="secondary" style={{ marginTop: theme.spacing.x3 }}>{emptyKind === 'wider' ? tCount('discovery.empty.widerMessage', widerCount, { count: formatCount(widerCount, locale), distance: formatDistanceKm(MAX_DISCOVERY_DISTANCE_KM, locale) }) : t(`discovery.empty.${emptyKind ?? 'genuine'}Message`)}</BinderText>
+            {emptyKind === 'filtered' || emptyKind === 'wider' ? <BinderButton label={t(emptyKind === 'wider' ? 'discovery.actions.widenDistance' : 'discovery.actions.changeFilters')} icon="discover" onPress={() => setFiltersOpen(true)} style={{ marginTop: theme.spacing.x5 }} /> : null}
+            <BinderButton label={t('discovery.actions.refresh')} icon="retry" variant={emptyKind === 'filtered' || emptyKind === 'wider' ? 'ghost' : 'primary'} disabled={loading} onPress={() => void loadDiscovery(true)} style={{ marginTop: emptyKind === 'filtered' || emptyKind === 'wider' ? theme.spacing.x2 : theme.spacing.x5 }} />
           </BinderCard>
         ) : (
           <>
@@ -611,6 +693,11 @@ export default function DiscoveryScreen({ onOpenMatch, onSessionExpired }: { onO
       </View>
 
       {error ? <BinderText accessibilityLiveRegion="assertive" variant="caption" tone="destructive" align="center" style={{ paddingHorizontal: theme.spacing.x5, paddingBottom: theme.spacing.x1 }}>{t(error.messageKey)}</BinderText> : null}
+      {lastPass ? (
+        <Animated.View entering={reduceMotion ? undefined : FadeIn.duration(theme.motion.fast)} exiting={reduceMotion ? undefined : FadeOut.duration(theme.motion.fast)} style={{ alignItems: 'center', paddingBottom: theme.spacing.x2 }}>
+          <BinderChip icon="retry" label={t('discovery.actions.undoPass', { name: lastPass.profile.name })} disabled={undoBusy || decisionPending} accessibilityLabel={t('discovery.accessibility.undoPass', { name: lastPass.profile.name })} onPress={() => void undoLastPass()} />
+        </Animated.View>
+      ) : null}
       <View style={{ minHeight: theme.layout.discoveryActionBarHeight, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: theme.spacing.x3, paddingBottom: theme.spacing.x3 }}>
         {/* Two buttons, one axis: a trailing spacer used to sit here and pushed
             the pair off the screen's centre line by half a button. */}

@@ -79,12 +79,14 @@
       "passwordLength": "The password must be at least 8 characters.",
       "email": "Enter a valid email address.",
       "generic": "Something went wrong. Try again.",
-      "rateLimit": "Too many emails just now. Wait a minute, then try again."
+      "rateLimit": "Too many emails just now. Wait a minute, then try again.",
+      "emailNotConfirmed": "This email isn't confirmed yet. Open the confirmation email (check your spam folder too) or send it again."
     },
     "messages": {
       "passwordChanged": "Password changed. You are signed in.",
       "resetSent": "If that address has an account, a reset link is on its way. Open it on this phone.",
-      "accountCreated": "Account created. Confirm the email, then sign in."
+      "accountCreated": "Account created. We sent you a confirmation email — if it isn't in your inbox, look in your spam folder. Confirm it, then sign in.",
+      "confirmationResent": "Sent again. Check your inbox and your spam folder."
     },
     "headers": {
       "recoveryTitle": "Set a new password.",
@@ -112,7 +114,9 @@
       "forgotPassword": "Forgot your password?",
       "createAccountPrompt": "New here? Create an account",
       "signInPrompt": "Already have an account? Sign in",
-      "backToSignIn": "Back to sign in"
+      "backToSignIn": "Back to sign in",
+      "resendConfirmation": "Send confirmation email again",
+      "resendConfirmationWait": "You can send it again in a minute"
     },
     "ageRequirement": "You must be at least 18 years old to use Binder.",
     "google": {
@@ -210,7 +214,8 @@
       "load": "Could not load discovery.",
       "openConversation": "Could not open the conversation. You will find it under Matches.",
       "saveDecision": "Could not save your decision.",
-      "safetyReport": "Could not submit the safety report."
+      "safetyReport": "Could not submit the safety report.",
+      "undoExpired": "Too late to undo — that pass is final now."
     },
     "states": {
       "loadErrorTitle": "Discovery did not load",
@@ -220,7 +225,8 @@
     },
     "location": {
       "title": "Location helps build your deck",
-      "message": "Binder uses your foreground location to find nearby people. Your exact location is never shown to anyone."
+      "message": "Binder uses your foreground location to find nearby people. Your exact location is never shown to anyone.",
+      "blockedMessage": "Location access is turned off for Binder. Open the settings, allow location while using the app, then come back."
     },
     "header": {
       "title": "Discover",
@@ -240,7 +246,19 @@
       "filteredMessage": "People are available with Binder's standard filters. Change yours to see who fits.",
       "genuineEyebrow": "YOU'RE CAUGHT UP",
       "genuineTitle": "Your deck is clear for now.",
-      "genuineMessage": "No new approved profiles fit both sides right now. New matches will appear here automatically."
+      "genuineMessage": "No new approved profiles fit both sides right now. Check back later or refresh — new people join every week.",
+      "widerEyebrow": "MORE PEOPLE FURTHER AWAY",
+      "widerTitle": "No one within your distance right now.",
+      "widerMessage": {
+        "one": "1 person fits you within {distance}. Widen your distance to see them.",
+        "other": "{count} people fit you within {distance}. Widen your distance to see them."
+      },
+      "photoPendingEyebrow": "YOUR PHOTO IS IN REVIEW",
+      "photoPendingTitle": "You'll see people once your photo is approved.",
+      "photoPendingMessage": "Discovery only opens for profiles with an approved first photo. You'll get a notification when the review is done.",
+      "photoBlockedEyebrow": "YOUR FIRST PHOTO IS MISSING",
+      "photoBlockedTitle": "Add a photo to see people.",
+      "photoBlockedMessage": "Your first photo was not approved or is missing. Add a new one under Profile — Discovery opens as soon as it is approved."
     },
     "actions": {
       "tryAgain": "Try again",
@@ -249,7 +267,11 @@
       "bindStamp": "BIND",
       "passStamp": "PASS",
       "reportAndBlock": "Report & block",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "refresh": "Refresh",
+      "widenDistance": "Widen distance",
+      "undoPass": "Undo pass on {name}",
+      "openLocationSettings": "Open settings"
     },
     "accessibility": {
       "openFilters": "Open discovery filters",
@@ -260,7 +282,9 @@
       "bindProfileHint": "Or swipe the card to the right.",
       "passProfile": "Pass profile",
       "passProfileHint": "Or swipe the card to the left.",
-      "profileSummary": "{name}, {age}, {distance} kilometers away"
+      "profileSummary": "{name}, {age}, {distance} kilometers away",
+      "undoPass": "Undo your pass on {name} and show the profile again",
+      "passUndone": "{name} is back in your deck."
     },
     "safety": {
       "eyebrow": "SAFETY · {name}",

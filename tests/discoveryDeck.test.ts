@@ -58,8 +58,8 @@ test('a flick commits the direction of the flick, not the drag it reverses', () 
 
 test('undo window includes its boundaries and rejects invalid timestamps', () => {
   assert.equal(isUndoWindowOpen(1_000, 1_000), true);
-  assert.equal(isUndoWindowOpen(1_000, 6_000), true);
-  assert.equal(isUndoWindowOpen(1_000, 6_001), false);
+  assert.equal(isUndoWindowOpen(1_000, 11_000), true);
+  assert.equal(isUndoWindowOpen(1_000, 11_001), false);
   assert.equal(isUndoWindowOpen(1_000, 999), false);
 });
 
