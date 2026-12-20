@@ -4,11 +4,17 @@
 -- production.
 --
 -- undo_my_pass takes back the caller's own pass on one person, and only within
--- a short window after it was recorded. A bind is never undone here: a bind can
--- already have created a match and told the other person, and taking that back
--- is unmatching, which has its own path. The window on the server is wider
--- than the button on the phone, because a pass sent from the offline queue
--- reaches the server later than it was made.
+-- a short window after the server recorded it. A bind is never undone here: a
+-- bind can already have created a match and told the other person, and taking
+-- that back is unmatching, which has its own path. decisions.created_at is the
+-- server's arrival time, so the window counts from when the pass reached the
+-- server; a pass still waiting in the phone's offline queue never gets here —
+-- the app drops it from the queue instead.
+--
+-- History is left as it happened. The ranking impression keeps the pass it saw
+-- in that batch and the beta funnel keeps its decision_pass event: the pass was
+-- made, and a later decision on the same person is recorded as its own event.
+-- Rewriting either would change past numbers after the fact.
 
 create or replace function public.undo_my_pass(p_target_user_id uuid)
 returns boolean
@@ -19,7 +25,6 @@ as $$
 declare
   uid uuid := auth.uid();
   removed_id uuid;
-  removed_at timestamptz;
 begin
   if uid is null then
     raise exception 'Authentication required.' using errcode = '42501';
@@ -31,34 +36,24 @@ begin
 
   perform private.lock_pair(uid, p_target_user_id);
 
+  -- A block in either direction keeps the pair apart; there is nothing to
+  -- bring back, so the pass stays and the answer is honest about it.
+  if exists (
+    select 1 from public.blocks b
+    where (b.blocker_id = uid and b.blocked_id = p_target_user_id)
+       or (b.blocker_id = p_target_user_id and b.blocked_id = uid)
+  ) then
+    return false;
+  end if;
+
   delete from public.decisions d
   where d.actor_id = uid
     and d.target_id = p_target_user_id
     and d.decision = 'pass'
     and d.created_at >= now() - interval '60 seconds'
-  returning d.id, d.created_at into removed_id, removed_at;
+  returning d.id into removed_id;
 
-  if removed_id is null then
-    return false;
-  end if;
-
-  -- The ranking log recorded this card as passed. It is shown again now, so
-  -- the impression goes back to undecided instead of counting a pass that no
-  -- longer exists.
-  update private.discovery_impressions di
-  set decision = null,
-      decided_at = null
-  where di.viewer_id = uid
-    and di.candidate_id = p_target_user_id
-    and di.decision = 'pass'
-    and di.decided_at = removed_at;
-
-  delete from private.beta_server_events e
-  where e.user_id = uid
-    and e.event_name = 'decision_pass'
-    and e.entity_id = removed_id;
-
-  return true;
+  return removed_id is not null;
 end;
 $$;
 
